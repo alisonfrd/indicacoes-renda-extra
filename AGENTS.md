@@ -45,4 +45,8 @@ Kotlin Multiplatform + Compose Multiplatform (Android e iOS). Sem back-end: a fo
 - Nunca altere um valor esperado da spec para o teste passar.
 
 ## Comandos
+- Build Android: `./gradlew :androidApp:assembleDebug`
+- Testes Android (`shared`): `./gradlew :shared:testAndroidHostTest`
+- Build do framework iOS (simulador arm64): `./gradlew :shared:linkDebugFrameworkIosSimulatorArm64`
+- Testes iOS (simulador arm64): `./gradlew :shared:iosSimulatorArm64Test`
 <!-- Preencher na spec 01 com os comandos reais do projeto gerado. -->
