@@ -21,3 +21,6 @@ Cache, rede, paginação.
 ## Aceite
 - [ ] DTOs são `internal`
 - [ ] Nenhuma falha de leitura derruba o app
+
+## Decisões
+- **Dependência nova: `kotlinx-serialization-json` 1.13.0** (+ plugin `org.jetbrains.kotlin.plugin.serialization`, versionado junto do Kotlin). É a biblioteca oficial de serialização do Kotlin, com suporte Multiplatform e `ignoreUnknownKeys` para o parsing do `ReferralDto`. Aprovado pelo humano em 2026-12-03.
