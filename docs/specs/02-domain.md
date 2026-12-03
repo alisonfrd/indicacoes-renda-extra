@@ -27,3 +27,6 @@ JSON, ViewModel, UI, formatação de texto.
 ## Aceite
 - [ ] `domain` sem import de Compose, serialização ou recursos
 - [ ] Testes passam em Android (host) e iOS
+
+## Decisões
+- **Dependência nova: `kotlinx-datetime` 0.8.0.** `kotlin.time.Instant`/`Clock` (stdlib) não têm conversão para data/hora civil em um fuso (`LocalDate`, `LocalDateTime`, mês/dia locais). `kotlinx-datetime` fornece `TimeZone`, `LocalDate` e `Instant.toLocalDateTime(TimeZone)`, interoperando diretamente com `kotlin.time.Instant` (a partir da 0.6.0), sem reintroduzir um tipo de instante próprio. Aprovado pelo humano em 2026-12-03.
