@@ -1,0 +1,78 @@
+# 00 — Produto e regras de negócio
+
+Vale para todas as specs.
+
+## Problema
+O parceiro precisa saber quais indicações fez, em que situação estão e quanto elas valem.
+
+## Tela
+- Barra superior: voltar e título "Indicações"
+- Chips: período (padrão "Mês atual") e status (padrão "Status", sem filtro)
+- Botão de ocultar/mostrar valores
+- Card de resumo: quantidade e valor total
+- Lista agrupada por dia: nome, produto, canal, ícone da forma de pagamento, valor, selo de status, seta
+
+## Dados
+Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `status`, `createdAt` (ISO 8601 em UTC).
+
+| Campo | Valor | Texto na tela |
+|---|---|---|
+| status | VALID | Válida |
+| status | PENDING | Pendente |
+| status | IN_REVIEW | Em análise |
+| status | REVERSED | Estornada |
+| status | INVALID | Inválida |
+| channel | REFERRAL_LINK | Link de indicação |
+| channel | READY_DELIVERY | Pronta entrega |
+| channel | TON_IN_HAND | Ton na mão |
+| paymentMethod | BOLETO | Boleto (ícone de código de barras) |
+| paymentMethod | CARD | Cartão (ícone de cartão) |
+
+## Regras
+1. **Fuso:** data de exibição, agrupamento e período usam `America/Sao_Paulo`.
+2. **Data de referência:** o relógio é injetado. O app usa um relógio fixo em `2026-03-12T15:00:00Z`, porque os dados são de fevereiro e março de 2026.
+3. **Períodos:** "Mês atual" (padrão), "Mês anterior" e "Todo o período", pelo mês civil.
+4. **Status:** seleção única ou "Todos".
+5. **Resumo** acompanha período e status:
+
+| Filtro de status | Rótulo da quantidade | Rótulo do valor | O que soma |
+|---|---|---|---|
+| Todos | Indicações válidas | Valor total | somente VALID |
+| Válida | Indicações válidas | Valor total | VALID |
+| Pendente | Indicações pendentes | Valor pendente | PENDING |
+| Em análise | Indicações em análise | Valor em análise | IN_REVIEW |
+| Estornada | Indicações estornadas | Valor estornado | REVERSED |
+| Inválida | Indicações inválidas | Valor das inválidas | INVALID |
+
+6. **Ordem:** dias do mais recente ao mais antigo; dentro do dia, idem.
+7. **Cabeçalho do dia:** "Hoje, 12 março 2026" para a data de referência; senão "11 março 2026". Caixa alta é só visual.
+8. **Valor:** `amount` é tratado como o valor que a indicação representa para o parceiro (premissa, declarar no README).
+9. **Dados inesperados:**
+   - `status`, `channel` ou `paymentMethod` desconhecido vira `UNKNOWN`. Status desconhecido aparece como "Status desconhecido" e não entra em total.
+   - Campo obrigatório ausente, data ou valor inválido: a carga falha com erro. Nunca mostrar total parcial.
+
+## Estados da tela
+- Carregando
+- Erro, com "Tentar novamente"
+- Vazio: a fonte não tem nenhuma indicação
+- Sem resultado: há dados, mas o filtro não retorna nada; mostra "Limpar filtros" e mantém os chips
+- Conteúdo
+
+## Fora do escopo
+Back-end, login, cache, intervalo de datas personalizado, botão de funil (comportamento não especificado), tema escuro.
+
+## Valores de conferência (referência 12/03/2026, fuso de São Paulo)
+
+| Período | Itens | VALID | PENDING | IN_REVIEW | REVERSED | INVALID |
+|---|---|---|---|---|---|---|
+| Mês atual | 18 | 4 / 366000 | 4 / 124000 | 3 / 93000 | 4 / 124000 | 3 / 93000 |
+| Mês anterior | 22 | 11 / 341000 | 3 / 93000 | 3 / 93000 | 3 / 146000 | 2 / 251000 |
+| Todo o período | 40 | 15 / 707000 | 7 / 217000 | 6 / 186000 | 7 / 270000 | 5 / 344000 |
+
+Formato: quantidade / centavos.
+
+Casos de fronteira:
+- `ind_019` (`2026-03-01T01:30:17Z`) pertence a **28/02**.
+- `ind_004` (`2026-03-12T03:20:05Z`) pertence a **12/03**.
+- `ind_005` (`2026-03-12T01:40:12Z`) pertence a **11/03**.
+- 12/03 tem 4 itens e 11/03 tem 4 itens.
