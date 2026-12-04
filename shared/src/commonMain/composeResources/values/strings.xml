@@ -45,7 +45,6 @@
     <string name="action_show_values">Mostrar valores</string>
     <string name="action_hide_values">Ocultar valores</string>
     <string name="action_back">Voltar</string>
-    <string name="action_open_detail">Abrir detalhe</string>
     <string name="action_confirm">Confirmar</string>
     <string name="action_cancel">Cancelar</string>
 

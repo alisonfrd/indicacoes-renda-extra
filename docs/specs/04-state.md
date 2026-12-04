@@ -11,7 +11,9 @@ Branch: `feat/referrals-state` · Orçamento: 40 min
 - `refresh()` recarrega sem passar por `Loading`: a lista continua na tela com `isRefreshing = true`.
   Falha no refresh preserva o conteúdo atual (não vai para `Error`); só uma falha sem conteúdo
   carregado leva a `Error`. Refresh concorrente é ignorado enquanto um está em andamento
-- "Limpar filtros" volta para Mês atual e Todos. Se o resultado padrão também for vazio, não oferecer a ação
+- "Limpar filtros" volta para Todo o período e Todos, e só é oferecido quando há filtro aplicado.
+  Como o padrão não descarta nada, limpar sempre volta a mostrar a lista inteira — não há o caso
+  de o padrão também ficar vazio
 
 ## Testes (fake repository, `kotlinx-coroutines-test`)
 - Loading -> Content, Loading -> Empty, Loading -> Error -> retry -> Content

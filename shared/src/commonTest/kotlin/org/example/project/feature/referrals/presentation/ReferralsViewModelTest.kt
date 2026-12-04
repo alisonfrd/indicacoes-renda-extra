@@ -120,16 +120,12 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `nao_oferece_limpar_filtros_quando_o_padrao_tambem_fica_vazio`() = runTest {
+    fun `nao_oferece_limpar_filtros_quando_nenhum_filtro_foi_aplicado`() = runTest {
         val january = referral(id = "january", createdAt = "2026-01-10T12:00:00Z", status = ReferralStatus.VALID)
         val viewModel = viewModel(FakeReferralRepository { listOf(january) })
         dispatcher.scheduler.advanceUntilIdle()
 
-        viewModel.selectPeriod(PeriodFilter.PreviousMonth)
-        dispatcher.scheduler.advanceUntilIdle()
-
         val content = assertIs<ReferralsUiState.Content>(viewModel.uiState.value)
-        assertTrue(content.dayGroups.isEmpty())
         assertFalse(content.canClearFilters)
     }
 

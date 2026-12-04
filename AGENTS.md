@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Projeto
-Tela de Indicações de um app de parceiros: o parceiro acompanha as indicações que fez e quanto vai receber.
+**Ton REX** — tela de Indicações de um app de parceiros: o parceiro acompanha as indicações que fez e quanto vai receber.
 Kotlin Multiplatform + Compose Multiplatform (Android e iOS). Sem back-end: a fonte é um JSON local.
 
 ## Como trabalhamos (SDD)
@@ -16,7 +16,7 @@ Kotlin Multiplatform + Compose Multiplatform (Android e iOS). Sem back-end: a fo
 - `shared/`: todo o código compartilhado, incluindo a UI
 - `androidApp/`, `iosApp/`: apenas pontos de entrada
 - Pacotes em `shared/src/commonMain`:
-  - `core/`: formatação, tempo
+  - `core/`: formatação de data e moeda por locale (`expect`/`actual`)
   - `designsystem/`: tema, cores, componentes genéricos
   - `feature/referrals/{domain,data,presentation,ui}`
   - `app/`: composição de dependências e navegação

@@ -6,17 +6,15 @@ Tela de **Indicações** de um app de parceiros: o parceiro acompanha as indica�
 
 ## Capturas
 
-| Android — lista | Android — detalhe | Android — filtro de período |
+| Android — lista | Android — detalhe | iOS — lista |
 |---|---|---|
-| ![Lista no Android](docs/screenshots/android-list.png) | ![Detalhe no Android](docs/screenshots/android-detail.png) | ![Filtro de período no Android](docs/screenshots/android-period-sheet.png) |
+| ![Lista no Android](docs/screenshots/android-list.png) | ![Detalhe no Android](docs/screenshots/android-detail.png) | ![Lista no iOS](docs/screenshots/ios-list.png) |
 
-| iOS — lista | iOS — filtro sem resultado |
+| Android — filtro de período | Android — filtro sem resultado |
 |---|---|
-| ![Lista no iOS](docs/screenshots/ios-list.png) | ![Sem resultado no iOS](docs/screenshots/ios-no-results.png) |
+| ![Filtro de período no Android](docs/screenshots/android-period-sheet.png) | ![Sem resultado no Android](docs/screenshots/android-no-results.png) |
 
-> As capturas de lista foram tiradas com o relógio fixado em 12/03/2026 para casar com os dados de
-> exemplo (fev/mar 2026). O app publicado usa `Clock.System` — por isso a captura "sem resultado"
-> do iOS, tirada com a data real da máquina, é o que você vê hoje ao abrir com "Mês atual".
+> Capturas do app rodando, sem ajuste de relógio: é o que você vê ao clonar e rodar hoje.
 
 ## Como rodar
 
@@ -150,12 +148,12 @@ Toda a UI é compartilhada.
 JSON local
    │  JsonReferralRepository (suspend)
    ▼
-DelayedReferralRepository  ── latência simulada de 2s (mock) ──┐
-   │                                                           │
-   ▼                                                           │
-ReferralsViewModel                                             │
-   │  combine(loadResult, filter, valuesHidden, refreshing)    │
-   ▼                                                           │
+DelayedReferralRepository  ── latência simulada de 600ms (mock) ┐
+   │                                                            │
+   ▼                                                            │
+ReferralsViewModel                                              │
+   │  combine(loadResult, filter, valuesHidden, refreshing)     │
+   ▼                                                            │
 StateFlow<ReferralsUiState>  ──▶  ReferralsScreen  ──▶  eventos ┘
 ```
 
@@ -179,8 +177,9 @@ de `domain` recalculam lista e resumo juntos. Só `retry()` e `refresh()` chamam
 ## Decisões de produto e premissas
 
 - **Fuso de negócio:** `America/Sao_Paulo`, sempre explícito — nunca o fuso do aparelho. Data de exibição, agrupamento por dia e períodos usam esse fuso. Há um teste que roda com o fuso do sistema alterado para garantir isso.
-- **Data de referência:** o app injeta `Clock.System` — "hoje" é a data real do aparelho. Como o JSON de exemplo só tem indicações de fev/mar 2026, abrir o app hoje com "Mês atual" legitimamente cai no estado "sem resultado". Isso é comportamento correto, não bug: um app real tem dados do mês corrente. Os testes usam relógio fixo para determinismo.
-- **Latência simulada:** a leitura de um JSON local é instantânea, e os estados de carregando/atualizando passariam despercebidos. `app/` envolve o repositório num decorator que atrasa 2s. É um mock para demonstrar os estados de tela — sai removendo uma linha quando houver back-end.
+- **Data de referência:** o app injeta `Clock.System` — "hoje" é a data real do aparelho, não uma data fixa de demonstração. Os testes usam relógio fixo para determinismo.
+- **Filtro padrão "Todo o período":** o JSON de exemplo só tem indicações de fev/mar 2026, então com relógio real um padrão de "Mês atual" abriria o app no estado "sem resultado" — correto pela regra, mas uma primeira tela ruim para quem só quer ver a feature. O padrão abre mostrando os 40 itens; "Mês atual" e "Mês anterior" continuam a um toque. Num app com dados do mês corrente, "Mês atual" seria o padrão natural.
+- **Latência simulada:** a leitura de um JSON local é instantânea, e os estados de carregando/atualizando passariam despercebidos. `app/` envolve o repositório num decorator que atrasa 600ms — o bastante para o estado aparecer, pouco o suficiente para não irritar. É um mock para demonstrar os estados de tela, e sai removendo uma linha quando houver back-end.
 - **Regra do resumo:** o card acompanha o filtro de status — "Todos" soma apenas `VALID`; cada status específico soma só aquele status (tabela completa em `docs/specs/00-product.md`).
 - **`amount`:** tratado como o valor que a indicação representa *para o parceiro* — não confirmamos com o time se é comissão ou valor de venda.
 - **Dinheiro em centavos (`Long`):** `Double` só existe no DTO. A conversão com arredondamento acontece uma vez, no mapper.
@@ -248,7 +247,7 @@ Alguns exemplos concretos de atrito produtivo, todos registrados no histórico d
 
 - **O relógio fixo.** A primeira versão injetava uma data fixa em 2026 para casar com os dados de
   exemplo. Isso mascarava o estado "sem resultado" e divergia do aparelho. Trocamos por
-  `Clock.System` e atualizamos a regra 2 da spec para explicar por que "Mês atual" vazio é o
+  `Clock.System` e, mais tarde, trocamos o filtro padrão para "Todo o período" para que o app abra mostrando dados. A regra 2 da spec explica por que "Mês atual" vazio é o
   comportamento correto (`3125aa3`).
 - **O calendário colado na borda.** Três tentativas de adicionar padding falharam antes de a causa
   real aparecer: o `DateRangePicker` do Material3 crava 360dp de largura mínima, exatamente a
