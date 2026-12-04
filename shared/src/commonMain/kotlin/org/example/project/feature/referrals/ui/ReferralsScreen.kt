@@ -1,5 +1,6 @@
 package org.example.project.feature.referrals.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -174,34 +175,45 @@ private fun ContentBody(
         SummaryCard(
             summary = content.summary,
             valuesHidden = content.valuesHidden,
-            modifier = Modifier.padding(horizontal = Spacing.md),
+            modifier = Modifier.padding(
+                start = Spacing.md,
+                end = Spacing.md,
+                top = Spacing.md,
+                bottom = Spacing.xl,
+            ),
         )
-        if (content.dayGroups.isEmpty()) {
-            NoResultsContent(
-                canClearFilters = content.canClearFilters,
-                onClearFilters = onClearFilters,
-                modifier = Modifier.padding(top = Spacing.md),
-            )
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-                contentPadding = PaddingValues(
-                    top = Spacing.md,
-                    bottom = Spacing.md,
-                ),
-            ) {
-                content.dayGroups.forEach { group ->
-                    item(key = "header-${group.date}") {
-                        DayHeader(date = group.date, today = content.today)
-                    }
-                    items(group.referrals, key = { it.id }) { referral ->
-                        ReferralListItem(
-                            referral = referral,
-                            valuesHidden = content.valuesHidden,
-                            modifier = Modifier.padding(horizontal = Spacing.md),
-                            onClick = { onItemClick(referral.id) },
-                        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+        ) {
+            if (content.dayGroups.isEmpty()) {
+                NoResultsContent(
+                    canClearFilters = content.canClearFilters,
+                    onClearFilters = onClearFilters,
+                    modifier = Modifier.padding(top = Spacing.md),
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                    contentPadding = PaddingValues(
+                        top = Spacing.md,
+                        bottom = Spacing.md,
+                    ),
+                ) {
+                    content.dayGroups.forEach { group ->
+                        item(key = "header-${group.date}") {
+                            DayHeader(date = group.date, today = content.today)
+                        }
+                        items(group.referrals, key = { it.id }) { referral ->
+                            ReferralListItem(
+                                referral = referral,
+                                valuesHidden = content.valuesHidden,
+                                modifier = Modifier.padding(horizontal = Spacing.md),
+                                onClick = { onItemClick(referral.id) },
+                            )
+                        }
                     }
                 }
             }

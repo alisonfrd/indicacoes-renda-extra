@@ -1,29 +1,30 @@
 package org.example.project.feature.referrals.ui
 
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import indicacoes_kmp.shared.generated.resources.Res
 import indicacoes_kmp.shared.generated.resources.action_filter
 import indicacoes_kmp.shared.generated.resources.action_hide_values
 import indicacoes_kmp.shared.generated.resources.action_show_values
 import indicacoes_kmp.shared.generated.resources.status_chip_placeholder
+import org.example.project.designsystem.FilterControlHeight
 import org.example.project.designsystem.OutlinedFilterChip
 import org.example.project.designsystem.ReferralsColors
 import org.example.project.designsystem.Spacing
@@ -41,14 +42,17 @@ fun FilterChipsRow(
 ) {
     Row(
         modifier = modifier
-            .horizontalScroll(rememberScrollState())
+            .fillMaxWidth()
             .padding(horizontal = Spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         OutlinedFilterChip(
             label = filter.period.label(),
             color = ReferralsColors.periodActive,
+            containerColor = ReferralsColors.validContainer,
             onClick = onPeriodClick,
+            modifier = Modifier.weight(1.4f),
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Filled.CalendarMonth,
@@ -58,23 +62,45 @@ fun FilterChipsRow(
                 )
             },
         )
-        Spacer(Modifier.width(Spacing.sm))
         OutlinedFilterChip(
             label = filter.status?.label() ?: stringResource(Res.string.status_chip_placeholder),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            borderColor = Color.Transparent,
             onClick = onStatusClick,
+            modifier = Modifier.weight(1f),
         )
-        Spacer(Modifier.width(Spacing.md))
-        IconButton(onClick = {}, modifier = Modifier.size(48.dp)) {
-            Icon(Icons.Filled.FilterList, contentDescription = stringResource(Res.string.action_filter))
-        }
-        IconButton(onClick = onToggleValuesHidden, modifier = Modifier.size(48.dp)) {
-            Icon(
-                imageVector = if (valuesHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                contentDescription = stringResource(
-                    if (valuesHidden) Res.string.action_show_values else Res.string.action_hide_values,
-                ),
-            )
-        }
+        FilterIconButton(
+            icon = Icons.Filled.FilterAlt,
+            contentDescription = stringResource(Res.string.action_filter),
+            onClick = {},
+        )
+        FilterIconButton(
+            icon = if (valuesHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+            contentDescription = stringResource(
+                if (valuesHidden) Res.string.action_show_values else Res.string.action_hide_values,
+            ),
+            onClick = onToggleValuesHidden,
+        )
+    }
+}
+
+@Composable
+private fun FilterIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.size(FilterControlHeight),
+        shape = RoundedCornerShape(Spacing.sm),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier.padding(Spacing.sm),
+        )
     }
 }

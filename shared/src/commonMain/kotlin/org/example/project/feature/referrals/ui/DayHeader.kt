@@ -25,7 +25,7 @@ fun DayHeader(date: LocalDate, today: LocalDate, modifier: Modifier = Modifier) 
 
     Text(
         text = text.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
+        style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         letterSpacing = 0.5.sp,
         overflow = TextOverflow.Ellipsis,
