@@ -16,7 +16,7 @@ class ReferralFilteringTest {
 
         val result = filterReferrals(
             referrals = listOf(march, february),
-            filter = ReferralFilter(period = PeriodFilter.CURRENT_MONTH, status = null),
+            filter = ReferralFilter(period = PeriodFilter.CurrentMonth, status = null),
             now = REFERENCE_CLOCK,
             zone = SAO_PAULO,
         )
@@ -31,7 +31,7 @@ class ReferralFilteringTest {
 
         val result = filterReferrals(
             referrals = listOf(march, february),
-            filter = ReferralFilter(period = PeriodFilter.PREVIOUS_MONTH, status = null),
+            filter = ReferralFilter(period = PeriodFilter.PreviousMonth, status = null),
             now = REFERENCE_CLOCK,
             zone = SAO_PAULO,
         )
@@ -46,7 +46,7 @@ class ReferralFilteringTest {
 
         val result = filterReferrals(
             referrals = listOf(march, january),
-            filter = ReferralFilter(period = PeriodFilter.ALL, status = null),
+            filter = ReferralFilter(period = PeriodFilter.All, status = null),
             now = REFERENCE_CLOCK,
             zone = SAO_PAULO,
         )
@@ -62,12 +62,32 @@ class ReferralFilteringTest {
 
         val result = filterReferrals(
             referrals = listOf(december, january),
-            filter = ReferralFilter(period = PeriodFilter.PREVIOUS_MONTH, status = null),
+            filter = ReferralFilter(period = PeriodFilter.PreviousMonth, status = null),
             now = referenceInJanuary,
             zone = SAO_PAULO,
         )
 
         assertEquals(listOf(december), result)
+    }
+
+    @Test
+    fun `periodo_personalizado_mantem_so_itens_dentro_do_intervalo_inclusivo`() {
+        val beforeRange = referral(id = "before", createdAt = "2026-03-04T12:00:00Z")
+        val rangeStart = referral(id = "start", createdAt = "2026-03-05T12:00:00Z")
+        val rangeEnd = referral(id = "end", createdAt = "2026-03-10T12:00:00Z")
+        val afterRange = referral(id = "after", createdAt = "2026-03-11T12:00:00Z")
+
+        val result = filterReferrals(
+            referrals = listOf(beforeRange, rangeStart, rangeEnd, afterRange),
+            filter = ReferralFilter(
+                period = PeriodFilter.Custom(start = LocalDate(2026, 3, 5), end = LocalDate(2026, 3, 10)),
+                status = null,
+            ),
+            now = REFERENCE_CLOCK,
+            zone = SAO_PAULO,
+        )
+
+        assertEquals(listOf(rangeStart, rangeEnd), result)
     }
 
     @Test
@@ -77,7 +97,7 @@ class ReferralFilteringTest {
 
         val result = filterReferrals(
             referrals = listOf(valid, pending),
-            filter = ReferralFilter(period = PeriodFilter.ALL, status = ReferralStatus.VALID),
+            filter = ReferralFilter(period = PeriodFilter.All, status = ReferralStatus.VALID),
             now = REFERENCE_CLOCK,
             zone = SAO_PAULO,
         )
@@ -92,7 +112,7 @@ class ReferralFilteringTest {
 
         val result = filterReferrals(
             referrals = listOf(valid, pending),
-            filter = ReferralFilter(period = PeriodFilter.ALL, status = null),
+            filter = ReferralFilter(period = PeriodFilter.All, status = null),
             now = REFERENCE_CLOCK,
             zone = SAO_PAULO,
         )

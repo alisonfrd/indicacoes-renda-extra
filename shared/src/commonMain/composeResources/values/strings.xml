@@ -4,6 +4,8 @@
     <string name="period_current_month">Mês atual</string>
     <string name="period_previous_month">Mês anterior</string>
     <string name="period_all">Todo o período</string>
+    <string name="period_custom">Personalizado</string>
+    <string name="period_custom_range_format">%1$s – %2$s</string>
 
     <string name="status_chip_placeholder">Status</string>
     <string name="status_all">Todos</string>
@@ -44,9 +46,12 @@
     <string name="action_hide_values">Ocultar valores</string>
     <string name="action_back">Voltar</string>
     <string name="action_open_detail">Abrir detalhe</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_cancel">Cancelar</string>
 
     <string name="bottom_sheet_period_title">Período</string>
     <string name="bottom_sheet_status_title">Status</string>
+    <string name="period_custom_dialog_title">Escolha o período</string>
 
     <string name="state_error_title">Não foi possível carregar as indicações.</string>
     <string name="state_empty_title">Você ainda não tem indicações.</string>

@@ -124,7 +124,7 @@ class ReferralsViewModelTest {
         val viewModel = viewModel(FakeReferralRepository { listOf(january) })
         dispatcher.scheduler.advanceUntilIdle()
 
-        viewModel.selectPeriod(PeriodFilter.PREVIOUS_MONTH)
+        viewModel.selectPeriod(PeriodFilter.PreviousMonth)
         dispatcher.scheduler.advanceUntilIdle()
 
         val content = assertIs<ReferralsUiState.Content>(viewModel.uiState.value)
@@ -155,7 +155,7 @@ class ReferralsViewModelTest {
         dispatcher.scheduler.advanceUntilIdle()
         assertEquals(1, repository.callCount)
 
-        viewModel.selectPeriod(PeriodFilter.ALL)
+        viewModel.selectPeriod(PeriodFilter.All)
         viewModel.selectStatus(ReferralStatus.VALID)
         viewModel.clearFilters()
         viewModel.toggleValuesHidden()

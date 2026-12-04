@@ -31,7 +31,7 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
 ## Regras
 1. **Fuso:** data de exibição, agrupamento e período usam `America/Sao_Paulo`.
 2. **Data de referência:** o relógio é injetado (`Clock`), nunca lido direto do sistema no domínio. Em produção, `app/` injeta `Clock.System`: "hoje" é a data real do aparelho. Como o `.json` de exemplo só tem indicações de fevereiro/março de 2026, períodos como "Mês atual" fora dessa janela legitimamente retornam o estado "Sem resultado" — isso é esperado, não um bug. Testes usam relógios fixos para determinismo.
-3. **Períodos:** "Mês atual" (padrão), "Mês anterior" e "Todo o período", pelo mês civil.
+3. **Períodos:** "Mês atual" (padrão), "Mês anterior" e "Todo o período", pelo mês civil; mais "Personalizado", que abre um seletor de intervalo de datas (`DateRangePicker` do Material3) e filtra por `createdAt` dentro do intervalo escolhido, inclusive nas duas pontas. O chip mostra o intervalo formatado (ex. "12/11 – 20/11").
 4. **Status:** seleção única ou "Todos".
 5. **Resumo** acompanha período e status:
 
