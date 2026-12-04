@@ -41,7 +41,7 @@ class ReferralsViewModelTest {
         ReferralsViewModel(repository, REFERENCE_CLOCK, SAO_PAULO)
 
     @Test
-    fun `loading vira content quando ha indicacoes`() = runTest {
+    fun `loading_vira_content_quando_ha_indicacoes`() = runTest {
         val march = referral(id = "march", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val viewModel = viewModel(FakeReferralRepository { listOf(march) })
 
@@ -53,7 +53,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `loading vira empty quando a fonte nao tem indicacoes`() = runTest {
+    fun `loading_vira_empty_quando_a_fonte_nao_tem_indicacoes`() = runTest {
         val viewModel = viewModel(FakeReferralRepository { emptyList() })
 
         dispatcher.scheduler.advanceUntilIdle()
@@ -62,7 +62,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `loading vira error e retry leva a content`() = runTest {
+    fun `loading_vira_error_e_retry_leva_a_content`() = runTest {
         val march = referral(id = "march", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val repository = FakeReferralRepository(
             mutableListOf(
@@ -81,7 +81,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `filtro atualiza lista e resumo juntos`() = runTest {
+    fun `filtro_atualiza_lista_e_resumo_juntos`() = runTest {
         val validMarch = referral(id = "valid", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID, amountCents = 100)
         val pendingMarch = referral(id = "pending", createdAt = "2026-03-11T12:00:00Z", status = ReferralStatus.PENDING, amountCents = 200)
         val viewModel = viewModel(FakeReferralRepository { listOf(validMarch, pendingMarch) })
@@ -98,7 +98,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `sem resultado oferece limpar filtros quando o padrao tem itens`() = runTest {
+    fun `sem_resultado_oferece_limpar_filtros_quando_o_padrao_tem_itens`() = runTest {
         val validMarch = referral(id = "valid", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val viewModel = viewModel(FakeReferralRepository { listOf(validMarch) })
         dispatcher.scheduler.advanceUntilIdle()
@@ -119,7 +119,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `nao oferece limpar filtros quando o padrao tambem fica vazio`() = runTest {
+    fun `nao_oferece_limpar_filtros_quando_o_padrao_tambem_fica_vazio`() = runTest {
         val january = referral(id = "january", createdAt = "2026-01-10T12:00:00Z", status = ReferralStatus.VALID)
         val viewModel = viewModel(FakeReferralRepository { listOf(january) })
         dispatcher.scheduler.advanceUntilIdle()
@@ -133,7 +133,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `ocultar valores sobrevive a troca de filtro`() = runTest {
+    fun `ocultar_valores_sobrevive_a_troca_de_filtro`() = runTest {
         val validMarch = referral(id = "valid", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val pendingMarch = referral(id = "pending", createdAt = "2026-03-11T12:00:00Z", status = ReferralStatus.PENDING)
         val viewModel = viewModel(FakeReferralRepository { listOf(validMarch, pendingMarch) })
@@ -148,7 +148,7 @@ class ReferralsViewModelTest {
     }
 
     @Test
-    fun `filtrar nao chama o repositorio de novo`() = runTest {
+    fun `filtrar_nao_chama_o_repositorio_de_novo`() = runTest {
         val validMarch = referral(id = "valid", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val repository = FakeReferralRepository { listOf(validMarch) }
         val viewModel = viewModel(repository)

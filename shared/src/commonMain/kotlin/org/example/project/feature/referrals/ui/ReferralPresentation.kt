@@ -21,6 +21,12 @@ import indicacoes_kmp.shared.generated.resources.period_previous_month
 import indicacoes_kmp.shared.generated.resources.status_in_review
 import indicacoes_kmp.shared.generated.resources.status_invalid
 import indicacoes_kmp.shared.generated.resources.status_pending
+import indicacoes_kmp.shared.generated.resources.status_phrase_in_review
+import indicacoes_kmp.shared.generated.resources.status_phrase_invalid
+import indicacoes_kmp.shared.generated.resources.status_phrase_pending
+import indicacoes_kmp.shared.generated.resources.status_phrase_reversed
+import indicacoes_kmp.shared.generated.resources.status_phrase_unknown
+import indicacoes_kmp.shared.generated.resources.status_phrase_valid
 import indicacoes_kmp.shared.generated.resources.status_reversed
 import indicacoes_kmp.shared.generated.resources.status_unknown
 import indicacoes_kmp.shared.generated.resources.status_valid
@@ -89,6 +95,16 @@ fun PeriodFilter.label(): String = when (this) {
     PeriodFilter.CURRENT_MONTH -> stringResource(Res.string.period_current_month)
     PeriodFilter.PREVIOUS_MONTH -> stringResource(Res.string.period_previous_month)
     PeriodFilter.ALL -> stringResource(Res.string.period_all)
+}
+
+@Composable
+fun ReferralStatus.phrase(): String = when (this) {
+    ReferralStatus.VALID -> stringResource(Res.string.status_phrase_valid)
+    ReferralStatus.PENDING -> stringResource(Res.string.status_phrase_pending)
+    ReferralStatus.IN_REVIEW -> stringResource(Res.string.status_phrase_in_review)
+    ReferralStatus.REVERSED -> stringResource(Res.string.status_phrase_reversed)
+    ReferralStatus.INVALID -> stringResource(Res.string.status_phrase_invalid)
+    ReferralStatus.UNKNOWN -> stringResource(Res.string.status_phrase_unknown)
 }
 
 fun ReferralStatus.summaryLabels(): Pair<StringResource, StringResource> = when (this) {

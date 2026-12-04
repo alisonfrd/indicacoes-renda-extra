@@ -52,4 +52,22 @@
     <string name="state_error_title">Não foi possível carregar as indicações.</string>
     <string name="state_empty_title">Você ainda não tem indicações.</string>
     <string name="state_no_results_title">Nenhuma indicação encontrada para esse filtro.</string>
+
+    <string name="detail_title">Detalhe da indicação</string>
+    <string name="detail_label_product">Produto</string>
+    <string name="detail_label_channel">Canal</string>
+    <string name="detail_label_payment_method">Forma de pagamento</string>
+    <string name="detail_label_amount">Valor</string>
+    <string name="detail_label_created_at">Data e hora</string>
+    <string name="detail_not_found_title">Indicação não encontrada.</string>
+
+    <string name="status_phrase_valid">Esta indicação foi validada.</string>
+    <string name="status_phrase_pending">Esta indicação ainda está pendente.</string>
+    <string name="status_phrase_in_review">Esta indicação está em análise.</string>
+    <string name="status_phrase_reversed">Esta indicação foi estornada.</string>
+    <string name="status_phrase_invalid">Esta indicação não foi validada.</string>
+    <string name="status_phrase_unknown">Não foi possível determinar o status desta indicação.</string>
+
+    <string name="hidden_value_announcement">Valor oculto</string>
+    <string name="item_accessibility_label">%1$s, %2$s, %3$s, %4$s, status %5$s</string>
 </resources>

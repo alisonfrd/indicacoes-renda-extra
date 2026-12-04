@@ -31,20 +31,22 @@ private sealed interface LoadResult {
 class ReferralsViewModel(
     private val repository: ReferralRepository,
     private val clock: Clock,
-    private val zone: TimeZone,
+    val zone: TimeZone,
 ) : ViewModel() {
 
     private val loadResult = MutableStateFlow<LoadResult>(LoadResult.Loading)
     private val filter = MutableStateFlow(ReferralFilter())
-    private val valuesHidden = MutableStateFlow(false)
+    private val valuesHiddenFlow = MutableStateFlow(false)
 
     val uiState: StateFlow<ReferralsUiState> = combine(
         loadResult,
         filter,
-        valuesHidden,
+        valuesHiddenFlow,
     ) { result, currentFilter, hidden ->
         toUiState(result, currentFilter, hidden)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ReferralsUiState.Loading)
+
+    val valuesHidden: StateFlow<Boolean> = valuesHiddenFlow
 
     init {
         load()
@@ -67,8 +69,13 @@ class ReferralsViewModel(
     }
 
     fun toggleValuesHidden() {
-        valuesHidden.update { !it }
+        valuesHiddenFlow.update { !it }
     }
+
+    fun referral(id: String): Referral? =
+        (loadResult.value as? LoadResult.Loaded)?.referrals?.firstOrNull { it.id == id }
+
+    fun localDateTimeOf(referral: Referral) = referral.createdAt.toLocalDateTime(zone)
 
     private fun load() {
         loadResult.value = LoadResult.Loading

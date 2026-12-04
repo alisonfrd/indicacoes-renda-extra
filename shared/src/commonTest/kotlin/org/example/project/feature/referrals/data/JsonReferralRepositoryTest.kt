@@ -15,7 +15,7 @@ import kotlin.time.Instant
 class JsonReferralRepositoryTest {
 
     @Test
-    fun `registro valido e mapeado para o dominio`() = runTest {
+    fun `registro_valido_e_mapeado_para_o_dominio`() = runTest {
         val json = """
             [
               {
@@ -46,7 +46,7 @@ class JsonReferralRepositoryTest {
     }
 
     @Test
-    fun `enums desconhecidos viram UNKNOWN`() = runTest {
+    fun `enums_desconhecidos_viram_UNKNOWN`() = runTest {
         val json = """
             [
               {
@@ -70,7 +70,7 @@ class JsonReferralRepositoryTest {
     }
 
     @Test
-    fun `campo obrigatorio ausente falha com erro de dominio`() = runTest {
+    fun `campo_obrigatorio_ausente_falha_com_erro_de_dominio`() = runTest {
         val json = """
             [
               {
@@ -91,7 +91,7 @@ class JsonReferralRepositoryTest {
     }
 
     @Test
-    fun `data invalida falha com erro de dominio`() = runTest {
+    fun `data_invalida_falha_com_erro_de_dominio`() = runTest {
         val json = """
             [
               {
@@ -113,21 +113,21 @@ class JsonReferralRepositoryTest {
     }
 
     @Test
-    fun `json malformado falha com erro de dominio`() = runTest {
+    fun `json_malformado_falha_com_erro_de_dominio`() = runTest {
         assertFailsWith<ReferralLoadException> {
             JsonReferralRepository { "{ nao fecha" }.getReferrals()
         }
     }
 
     @Test
-    fun `array vazio retorna lista vazia sem erro`() = runTest {
+    fun `array_vazio_retorna_lista_vazia_sem_erro`() = runTest {
         val referrals = JsonReferralRepository { "[]" }.getReferrals()
 
         assertTrue(referrals.isEmpty())
     }
 
     @Test
-    fun `amount 310 ponto 0 vira 31000 centavos`() = runTest {
+    fun `amount_310_ponto_0_vira_31000_centavos`() = runTest {
         val json = """
             [
               {

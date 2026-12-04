@@ -1,10 +1,12 @@
 package org.example.project.feature.referrals.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.FilterList
@@ -16,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import indicacoes_kmp.shared.generated.resources.Res
 import indicacoes_kmp.shared.generated.resources.action_filter
 import indicacoes_kmp.shared.generated.resources.action_hide_values
@@ -37,7 +40,9 @@ fun FilterChipsRow(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.padding(horizontal = Spacing.md),
+        modifier = modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         OutlinedFilterChip(
@@ -59,11 +64,11 @@ fun FilterChipsRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = onStatusClick,
         )
-        Spacer(Modifier.weight(1f))
-        IconButton(onClick = {}) {
+        Spacer(Modifier.width(Spacing.md))
+        IconButton(onClick = {}, modifier = Modifier.size(48.dp)) {
             Icon(Icons.Filled.FilterList, contentDescription = stringResource(Res.string.action_filter))
         }
-        IconButton(onClick = onToggleValuesHidden) {
+        IconButton(onClick = onToggleValuesHidden, modifier = Modifier.size(48.dp)) {
             Icon(
                 imageVector = if (valuesHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
                 contentDescription = stringResource(
