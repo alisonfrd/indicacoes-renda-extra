@@ -1,11 +1,14 @@
 package org.example.project.feature.referrals.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -29,19 +32,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import indicacoes_kmp.shared.generated.resources.Res
 import indicacoes_kmp.shared.generated.resources.action_back
 import indicacoes_kmp.shared.generated.resources.action_clear_filters
 import indicacoes_kmp.shared.generated.resources.action_retry
 import indicacoes_kmp.shared.generated.resources.app_title
+import indicacoes_kmp.shared.generated.resources.sad_dino
 import indicacoes_kmp.shared.generated.resources.state_empty_title
 import indicacoes_kmp.shared.generated.resources.state_error_title
+import indicacoes_kmp.shared.generated.resources.state_no_results_highlight
+import indicacoes_kmp.shared.generated.resources.state_no_results_image_description
 import indicacoes_kmp.shared.generated.resources.state_no_results_title
+import org.example.project.designsystem.ReferralsColors
 import org.example.project.designsystem.Spacing
 import org.example.project.feature.referrals.domain.PeriodFilter
 import org.example.project.feature.referrals.domain.ReferralStatus
 import org.example.project.feature.referrals.presentation.ReferralsUiState
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -136,17 +150,47 @@ private fun NoResultsContent(
     onClearFilters: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val highlight = stringResource(Res.string.state_no_results_highlight)
+    val message = stringResource(Res.string.state_no_results_title, highlight)
+
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(Spacing.lg),
         ) {
-            Text(stringResource(Res.string.state_no_results_title), style = MaterialTheme.typography.bodyLarge)
+            Image(
+                painter = painterResource(Res.drawable.sad_dino),
+                contentDescription = stringResource(Res.string.state_no_results_image_description),
+                modifier = Modifier.size(SadDinoSize),
+            )
+            Spacer(Modifier.height(Spacing.md))
+            Text(
+                text = message.withHighlight(highlight, ReferralsColors.periodActive),
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center,
+            )
             if (canClearFilters) {
                 TextButton(onClick = onClearFilters, modifier = Modifier.padding(top = Spacing.md)) {
                     Text(stringResource(Res.string.action_clear_filters))
                 }
             }
+        }
+    }
+}
+
+private val SadDinoSize = 180.dp
+
+/** Pinta [highlight] com [color] dentro da frase, preservando a ordem das palavras na tradução. */
+private fun String.withHighlight(highlight: String, color: Color): AnnotatedString {
+    val start = indexOf(highlight)
+    return buildAnnotatedString {
+        append(this@withHighlight)
+        if (start >= 0) {
+            addStyle(
+                style = SpanStyle(color = color, fontWeight = FontWeight.Bold),
+                start = start,
+                end = start + highlight.length,
+            )
         }
     }
 }

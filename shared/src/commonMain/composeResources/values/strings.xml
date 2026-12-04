@@ -55,7 +55,9 @@
 
     <string name="state_error_title">Não foi possível carregar as indicações.</string>
     <string name="state_empty_title">Você ainda não tem indicações.</string>
-    <string name="state_no_results_title">Nenhuma indicação encontrada para esse filtro.</string>
+    <string name="state_no_results_title">%1$s encontrada para esse filtro.</string>
+    <string name="state_no_results_highlight">Nenhuma indicação</string>
+    <string name="state_no_results_image_description">Dinossauro triste</string>
 
     <string name="detail_title">Detalhe da indicação</string>
     <string name="detail_label_product">Produto</string>
