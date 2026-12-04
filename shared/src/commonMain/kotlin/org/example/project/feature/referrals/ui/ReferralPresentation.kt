@@ -1,9 +1,14 @@
 package org.example.project.feature.referrals.ui
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Receipt
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -61,6 +66,15 @@ fun ReferralStatus.label(): String = when (this) {
     ReferralStatus.REVERSED -> stringResource(Res.string.status_reversed)
     ReferralStatus.INVALID -> stringResource(Res.string.status_invalid)
     ReferralStatus.UNKNOWN -> stringResource(Res.string.status_unknown)
+}
+
+fun ReferralStatus.icon(): ImageVector = when (this) {
+    ReferralStatus.VALID -> Icons.Filled.CheckCircle
+    ReferralStatus.PENDING -> Icons.Filled.Schedule
+    ReferralStatus.IN_REVIEW -> Icons.Filled.Search
+    ReferralStatus.REVERSED -> Icons.AutoMirrored.Filled.Undo
+    ReferralStatus.INVALID -> Icons.Filled.Cancel
+    ReferralStatus.UNKNOWN -> Icons.AutoMirrored.Filled.HelpOutline
 }
 
 fun ReferralStatus.colors(): StatusColors = when (this) {
