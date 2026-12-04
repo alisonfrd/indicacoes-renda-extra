@@ -15,7 +15,7 @@ class ReferralFilteringSystemTimeZoneTest {
             referral(id = "ind_004", createdAt = "2026-03-12T03:20:05Z"),
             referral(id = "ind_005", createdAt = "2026-03-12T01:40:12Z"),
         )
-        val filter = ReferralFilter(period = PeriodFilter.CURRENT_MONTH, status = null)
+        val filter = ReferralFilter(period = PeriodFilter.CurrentMonth, status = null)
 
         val originalDefault = JavaTimeZone.getDefault()
         try {

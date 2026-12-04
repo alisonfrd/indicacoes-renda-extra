@@ -4,6 +4,8 @@
     <string name="period_current_month">Mês atual</string>
     <string name="period_previous_month">Mês anterior</string>
     <string name="period_all">Todo o período</string>
+    <string name="period_custom">Personalizado</string>
+    <string name="period_custom_range_format">%1$s – %2$s</string>
 
     <string name="status_chip_placeholder">Status</string>
     <string name="status_all">Todos</string>
@@ -42,16 +44,21 @@
     <string name="action_clear_filters">Limpar filtros</string>
     <string name="action_show_values">Mostrar valores</string>
     <string name="action_hide_values">Ocultar valores</string>
-    <string name="action_filter">Filtro</string>
     <string name="action_back">Voltar</string>
     <string name="action_open_detail">Abrir detalhe</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_cancel">Cancelar</string>
 
     <string name="bottom_sheet_period_title">Período</string>
     <string name="bottom_sheet_status_title">Status</string>
+    <string name="period_custom_dialog_title">Escolha o período</string>
 
     <string name="state_error_title">Não foi possível carregar as indicações.</string>
-    <string name="state_empty_title">Você ainda não tem indicações.</string>
-    <string name="state_no_results_title">Nenhuma indicação encontrada para esse filtro.</string>
+    <string name="state_empty_title">Você %1$s indicações.</string>
+    <string name="state_empty_highlight">ainda não tem</string>
+    <string name="state_no_results_title">%1$s encontrada para esse filtro.</string>
+    <string name="state_no_results_highlight">Nenhuma indicação</string>
+    <string name="state_image_description">Dinossauro triste</string>
 
     <string name="detail_title">Detalhe da indicação</string>
     <string name="detail_label_product">Produto</string>

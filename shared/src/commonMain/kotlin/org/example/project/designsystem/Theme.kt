@@ -12,6 +12,7 @@ private val LightColors = lightColorScheme(
 fun ReferralsTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = LightColors,
+        typography = interTypography(),
         content = content,
     )
 }

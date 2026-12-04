@@ -37,13 +37,15 @@ class ReferralsViewModel(
     private val loadResult = MutableStateFlow<LoadResult>(LoadResult.Loading)
     private val filter = MutableStateFlow(ReferralFilter())
     private val valuesHiddenFlow = MutableStateFlow(false)
+    private val refreshing = MutableStateFlow(false)
 
     val uiState: StateFlow<ReferralsUiState> = combine(
         loadResult,
         filter,
         valuesHiddenFlow,
-    ) { result, currentFilter, hidden ->
-        toUiState(result, currentFilter, hidden)
+        refreshing,
+    ) { result, currentFilter, hidden, isRefreshing ->
+        toUiState(result, currentFilter, hidden, isRefreshing)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ReferralsUiState.Loading)
 
     val valuesHidden: StateFlow<Boolean> = valuesHiddenFlow
@@ -54,6 +56,29 @@ class ReferralsViewModel(
 
     fun retry() {
         load()
+    }
+
+    /**
+     * Recarrega mantendo o que já está na tela: diferente de [retry], não volta para
+     * [ReferralsUiState.Loading], e uma falha preserva o conteúdo atual em vez de trocar tudo
+     * pela tela de erro.
+     */
+    fun refresh() {
+        if (refreshing.value) return
+        refreshing.value = true
+        viewModelScope.launch {
+            try {
+                loadResult.value = LoadResult.Loaded(repository.getReferrals())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (loadResult.value !is LoadResult.Loaded) {
+                    loadResult.value = LoadResult.Error
+                }
+            } finally {
+                refreshing.value = false
+            }
+        }
     }
 
     fun selectPeriod(period: PeriodFilter) {
@@ -94,6 +119,7 @@ class ReferralsViewModel(
         result: LoadResult,
         currentFilter: ReferralFilter,
         hidden: Boolean,
+        isRefreshing: Boolean,
     ): ReferralsUiState = when (result) {
         is LoadResult.Loading -> ReferralsUiState.Loading
         is LoadResult.Error -> ReferralsUiState.Error
@@ -101,7 +127,7 @@ class ReferralsViewModel(
             if (result.referrals.isEmpty()) {
                 ReferralsUiState.Empty
             } else {
-                contentFor(result.referrals, currentFilter, hidden)
+                contentFor(result.referrals, currentFilter, hidden, isRefreshing)
             }
         }
     }
@@ -110,6 +136,7 @@ class ReferralsViewModel(
         referrals: List<Referral>,
         currentFilter: ReferralFilter,
         hidden: Boolean,
+        isRefreshing: Boolean,
     ): ReferralsUiState.Content {
         val now = clock.now()
         val items = filterReferrals(referrals, currentFilter, now, zone)
@@ -125,6 +152,7 @@ class ReferralsViewModel(
             valuesHidden = hidden,
             canClearFilters = canClearFilters,
             today = now.toLocalDateTime(zone).date,
+            isRefreshing = isRefreshing,
         )
     }
 }

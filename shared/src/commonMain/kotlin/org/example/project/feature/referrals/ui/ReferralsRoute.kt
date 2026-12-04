@@ -23,6 +23,7 @@ fun ReferralsRoute(
         onToggleValuesHidden = viewModel::toggleValuesHidden,
         onRetry = viewModel::retry,
         onItemClick = onItemClick,
+        onRefresh = viewModel::refresh,
         onBackClick = onBackClick,
         modifier = modifier,
     )

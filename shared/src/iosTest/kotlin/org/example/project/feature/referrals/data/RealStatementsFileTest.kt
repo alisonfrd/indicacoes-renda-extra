@@ -33,7 +33,7 @@ class RealStatementsFileTest {
 
         val expectations = listOf(
             Expectation(
-                period = PeriodFilter.CURRENT_MONTH,
+                period = PeriodFilter.CurrentMonth,
                 totalItems = 18,
                 perStatus = mapOf(
                     ReferralStatus.VALID to ReferralSummary(ReferralStatus.VALID, 4, Money(366000)),
@@ -44,7 +44,7 @@ class RealStatementsFileTest {
                 ),
             ),
             Expectation(
-                period = PeriodFilter.PREVIOUS_MONTH,
+                period = PeriodFilter.PreviousMonth,
                 totalItems = 22,
                 perStatus = mapOf(
                     ReferralStatus.VALID to ReferralSummary(ReferralStatus.VALID, 11, Money(341000)),
@@ -55,7 +55,7 @@ class RealStatementsFileTest {
                 ),
             ),
             Expectation(
-                period = PeriodFilter.ALL,
+                period = PeriodFilter.All,
                 totalItems = 40,
                 perStatus = mapOf(
                     ReferralStatus.VALID to ReferralSummary(ReferralStatus.VALID, 15, Money(707000)),

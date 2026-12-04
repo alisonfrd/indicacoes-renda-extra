@@ -8,6 +8,7 @@ O parceiro precisa saber quais indicações fez, em que situação estão e quan
 ## Tela
 - Barra superior: voltar e título "Indicações"
 - Chips: período (padrão "Mês atual") e status (padrão "Status", sem filtro)
+- Botão de funil: atalho para limpar os filtros (regra 10)
 - Botão de ocultar/mostrar valores
 - Card de resumo: quantidade e valor total
 - Lista agrupada por dia: nome, produto, canal, ícone da forma de pagamento, valor, selo de status, seta
@@ -30,8 +31,8 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
 
 ## Regras
 1. **Fuso:** data de exibição, agrupamento e período usam `America/Sao_Paulo`.
-2. **Data de referência:** o relógio é injetado. O app usa um relógio fixo em `2026-03-12T15:00:00Z`, porque os dados são de fevereiro e março de 2026.
-3. **Períodos:** "Mês atual" (padrão), "Mês anterior" e "Todo o período", pelo mês civil.
+2. **Data de referência:** o relógio é injetado (`Clock`), nunca lido direto do sistema no domínio. Em produção, `app/` injeta `Clock.System`: "hoje" é a data real do aparelho. Como o `.json` de exemplo só tem indicações de fevereiro/março de 2026, períodos como "Mês atual" fora dessa janela legitimamente retornam o estado "Sem resultado" — isso é esperado, não um bug. Testes usam relógios fixos para determinismo.
+3. **Períodos:** "Mês atual" (padrão), "Mês anterior" e "Todo o período", pelo mês civil; mais "Personalizado", que abre um seletor de intervalo de datas (`DateRangePicker` do Material3) e filtra por `createdAt` dentro do intervalo escolhido, inclusive nas duas pontas. O chip mostra o intervalo formatado (ex. "12/11 – 20/11").
 4. **Status:** seleção única ou "Todos".
 5. **Resumo** acompanha período e status:
 
@@ -45,21 +46,33 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
 | Inválida | Indicações inválidas | Valor das inválidas | INVALID |
 
 6. **Ordem:** dias do mais recente ao mais antigo; dentro do dia, idem.
-7. **Cabeçalho do dia:** "Hoje, 12 março 2026" para a data de referência; senão "11 março 2026". Caixa alta é só visual.
+7. **Cabeçalho do dia:** "Hoje, &lt;data&gt;" para a data de referência (ex.: "Hoje, 12 março 2026"); senão só a data (ex.: "11 março 2026"). Caixa alta é só visual.
 8. **Valor:** `amount` é tratado como o valor que a indicação representa para o parceiro (premissa, declarar no README).
 9. **Dados inesperados:**
    - `status`, `channel` ou `paymentMethod` desconhecido vira `UNKNOWN`. Status desconhecido aparece como "Status desconhecido" e não entra em total.
    - Campo obrigatório ausente, data ou valor inválido: a carga falha com erro. Nunca mostrar total parcial.
+10. **Botão de funil:** limpa os filtros, voltando para "Mês atual" e "Todos" — o mesmo efeito de
+    "Limpar filtros". Fica desabilitado quando período e status já estão no padrão, para não
+    ser um botão sem efeito.
 
 ## Estados da tela
-- Carregando
+- Carregando: indicador circular ocupando a área de conteúdo
 - Erro, com "Tentar novamente"
 - Vazio: a fonte não tem nenhuma indicação
 - Sem resultado: há dados, mas o filtro não retorna nada; mostra "Limpar filtros" e mantém os chips
 - Conteúdo
+- Atualizando: puxar a lista para baixo recarrega os dados. Diferente de "Carregando", a lista
+  continua visível e só o indicador do gesto aparece; se a recarga falhar, o conteúdo atual
+  permanece na tela
+
+## Latência simulada
+Como a fonte é um JSON local, a leitura é instantânea e os estados de carregando/atualizando
+passariam despercebidos. `app/` envolve o repositório num decorator que atrasa a carga em 2s
+(`DelayedReferralRepository`). É um mock para demonstrar os estados de tela, não uma regra de
+negócio: quando houver back-end, deixa de envolver o repositório.
 
 ## Fora do escopo
-Back-end, login, cache, intervalo de datas personalizado, botão de funil (comportamento não especificado), tema escuro.
+Back-end, login, cache, tema escuro.
 
 ## Valores de conferência (referência 12/03/2026, fuso de São Paulo)
 

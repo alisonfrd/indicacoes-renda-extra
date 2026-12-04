@@ -10,12 +10,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,7 +28,9 @@ import indicacoes_kmp.shared.generated.resources.hidden_value_announcement
 import indicacoes_kmp.shared.generated.resources.hidden_value_mask
 import indicacoes_kmp.shared.generated.resources.item_accessibility_label
 import indicacoes_kmp.shared.generated.resources.item_subtitle_format
+import org.example.project.designsystem.AppCard
 import org.example.project.designsystem.Badge
+import org.example.project.designsystem.ReferralsColors
 import org.example.project.designsystem.Spacing
 import org.example.project.feature.referrals.domain.Referral
 import org.jetbrains.compose.resources.stringResource
@@ -62,16 +62,13 @@ fun ReferralListItem(
         statusLabel,
     )
 
-    Surface(
+    AppCard(
         modifier = modifier
-            .fillMaxWidth()
             .heightIn(min = 48.dp)
             .semantics(mergeDescendants = true) {
                 contentDescription = accessibilityLabel
                 role = Role.Button
             },
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surface,
     ) {
         Row(
             modifier = Modifier
@@ -83,13 +80,19 @@ fun ReferralListItem(
             Icon(
                 imageVector = referral.paymentMethod.icon(),
                 contentDescription = null,
+                tint = ReferralsColors.mutedIcon,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(Spacing.sm))
             Column(Modifier.weight(1f)) {
                 Text(referral.name, style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    text = subtitle,
+                    text = referral.product,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = referral.channel.label(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -107,7 +110,7 @@ fun ReferralListItem(
             Icon(
                 imageVector = Icons.Filled.ChevronRight,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = ReferralsColors.mutedIcon,
             )
         }
     }

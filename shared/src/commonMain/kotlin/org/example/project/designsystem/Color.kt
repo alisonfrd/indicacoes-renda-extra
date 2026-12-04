@@ -8,8 +8,10 @@ object ReferralsColors {
     val validContent = Color(0xFF2E7D32)
     val validContainer = Color(0xFFE3F3E6)
 
-    val pendingContent = Color(0xFF5F6368)
+    val pendingContent = Color(0xFF6B7280)
     val pendingContainer = Color(0xFFECECEC)
+
+    val mutedIcon = Color(0xFF6B7280)
 
     val inReviewContent = Color(0xFFB45F06)
     val inReviewContainer = Color(0xFFFCEEDB)

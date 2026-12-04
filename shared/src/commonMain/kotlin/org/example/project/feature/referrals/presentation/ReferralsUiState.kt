@@ -20,5 +20,6 @@ sealed interface ReferralsUiState {
         val valuesHidden: Boolean,
         val canClearFilters: Boolean,
         val today: LocalDate,
+        val isRefreshing: Boolean = false,
     ) : ReferralsUiState
 }

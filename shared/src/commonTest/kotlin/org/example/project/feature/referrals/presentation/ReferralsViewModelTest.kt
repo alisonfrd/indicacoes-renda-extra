@@ -1,5 +1,6 @@
 package org.example.project.feature.referrals.presentation
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -124,7 +125,7 @@ class ReferralsViewModelTest {
         val viewModel = viewModel(FakeReferralRepository { listOf(january) })
         dispatcher.scheduler.advanceUntilIdle()
 
-        viewModel.selectPeriod(PeriodFilter.PREVIOUS_MONTH)
+        viewModel.selectPeriod(PeriodFilter.PreviousMonth)
         dispatcher.scheduler.advanceUntilIdle()
 
         val content = assertIs<ReferralsUiState.Content>(viewModel.uiState.value)
@@ -155,13 +156,76 @@ class ReferralsViewModelTest {
         dispatcher.scheduler.advanceUntilIdle()
         assertEquals(1, repository.callCount)
 
-        viewModel.selectPeriod(PeriodFilter.ALL)
+        viewModel.selectPeriod(PeriodFilter.All)
         viewModel.selectStatus(ReferralStatus.VALID)
         viewModel.clearFilters()
         viewModel.toggleValuesHidden()
         dispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(1, repository.callCount)
+    }
+
+    @Test
+    fun `refresh_recarrega_e_sinaliza_enquanto_atualiza`() = runTest {
+        val first = referral(id = "first", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
+        val second = referral(id = "second", createdAt = "2026-03-11T12:00:00Z", status = ReferralStatus.VALID)
+        val secondLoad = CompletableDeferred<Unit>()
+        val repository = FakeReferralRepository(
+            mutableListOf({ listOf(first) }, { secondLoad.await(); listOf(first, second) }),
+        )
+        val viewModel = viewModel(repository)
+        dispatcher.scheduler.advanceUntilIdle()
+        assertEquals(1, contentOf(viewModel).dayGroups.sumOf { it.referrals.size })
+
+        viewModel.refresh()
+        dispatcher.scheduler.runCurrent()
+
+        assertTrue(contentOf(viewModel).isRefreshing)
+
+        secondLoad.complete(Unit)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val content = contentOf(viewModel)
+        assertFalse(content.isRefreshing)
+        assertEquals(2, repository.callCount)
+        assertEquals(2, content.dayGroups.sumOf { it.referrals.size })
+    }
+
+    @Test
+    fun `refresh_que_falha_mantem_o_conteudo_atual`() = runTest {
+        val first = referral(id = "first", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
+        val repository = FakeReferralRepository(
+            mutableListOf({ listOf(first) }, { throw RuntimeException("falha de rede") }),
+        )
+        val viewModel = viewModel(repository)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.refresh()
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val content = contentOf(viewModel)
+        assertFalse(content.isRefreshing)
+        assertEquals(1, content.dayGroups.sumOf { it.referrals.size })
+    }
+
+    @Test
+    fun `refresh_durante_refresh_nao_chama_o_repositorio_de_novo`() = runTest {
+        val first = referral(id = "first", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
+        val repository = FakeReferralRepository { listOf(first) }
+        val viewModel = viewModel(repository)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.refresh()
+        viewModel.refresh()
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(2, repository.callCount)
+    }
+
+    private fun contentOf(viewModel: ReferralsViewModel): ReferralsUiState.Content {
+        val state = viewModel.uiState.value
+        assertIs<ReferralsUiState.Content>(state)
+        return state
     }
 }
 
