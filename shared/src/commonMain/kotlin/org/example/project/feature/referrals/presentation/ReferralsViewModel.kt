@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import org.example.project.feature.referrals.domain.PeriodFilter
 import org.example.project.feature.referrals.domain.Referral
 import org.example.project.feature.referrals.domain.ReferralFilter
@@ -116,6 +117,7 @@ class ReferralsViewModel(
             dayGroups = groupByLocalDay(items, zone),
             valuesHidden = hidden,
             canClearFilters = canClearFilters,
+            today = now.toLocalDateTime(zone).date,
         )
     }
 }
