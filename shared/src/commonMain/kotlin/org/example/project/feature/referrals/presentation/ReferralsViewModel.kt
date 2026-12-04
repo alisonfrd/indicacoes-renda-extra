@@ -140,10 +140,10 @@ class ReferralsViewModel(
     ): ReferralsUiState.Content {
         val now = clock.now()
         val items = filterReferrals(referrals, currentFilter, now, zone)
-        val defaultFilter = ReferralFilter()
-        val canClearFilters = items.isEmpty() &&
-            currentFilter != defaultFilter &&
-            filterReferrals(referrals, defaultFilter, now, zone).isNotEmpty()
+        // O filtro padrão ("Todo o período" + "Todos") não descarta nada, então aqui — onde já se
+        // sabe que a fonte tem itens — limpar os filtros sempre volta a mostrar alguma coisa.
+        // Não é preciso checar se o resultado do padrão seria vazio.
+        val canClearFilters = items.isEmpty() && currentFilter != ReferralFilter()
 
         return ReferralsUiState.Content(
             filter = currentFilter,
