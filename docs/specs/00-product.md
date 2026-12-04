@@ -30,7 +30,7 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
 
 ## Regras
 1. **Fuso:** data de exibição, agrupamento e período usam `America/Sao_Paulo`.
-2. **Data de referência:** o relógio é injetado. O app usa um relógio fixo em `2026-03-12T15:00:00Z`, porque os dados são de fevereiro e março de 2026.
+2. **Data de referência:** o relógio é injetado (`Clock`), nunca lido direto do sistema no domínio. Em produção, `app/` injeta `Clock.System`: "hoje" é a data real do aparelho. Como o `.json` de exemplo só tem indicações de fevereiro/março de 2026, períodos como "Mês atual" fora dessa janela legitimamente retornam o estado "Sem resultado" — isso é esperado, não um bug. Testes usam relógios fixos para determinismo.
 3. **Períodos:** "Mês atual" (padrão), "Mês anterior" e "Todo o período", pelo mês civil.
 4. **Status:** seleção única ou "Todos".
 5. **Resumo** acompanha período e status:
@@ -45,7 +45,7 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
 | Inválida | Indicações inválidas | Valor das inválidas | INVALID |
 
 6. **Ordem:** dias do mais recente ao mais antigo; dentro do dia, idem.
-7. **Cabeçalho do dia:** "Hoje, 12 março 2026" para a data de referência; senão "11 março 2026". Caixa alta é só visual.
+7. **Cabeçalho do dia:** "Hoje, &lt;data&gt;" para a data de referência (ex.: "Hoje, 12 março 2026"); senão só a data (ex.: "11 março 2026"). Caixa alta é só visual.
 8. **Valor:** `amount` é tratado como o valor que a indicação representa para o parceiro (premissa, declarar no README).
 9. **Dados inesperados:**
    - `status`, `channel` ou `paymentMethod` desconhecido vira `UNKNOWN`. Status desconhecido aparece como "Status desconhecido" e não entra em total.
