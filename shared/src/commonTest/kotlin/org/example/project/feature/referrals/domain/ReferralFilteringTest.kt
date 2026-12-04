@@ -10,7 +10,7 @@ private val REFERENCE_CLOCK = Instant.parse("2026-03-12T15:00:00Z")
 class ReferralFilteringTest {
 
     @Test
-    fun `periodo mes atual mantem so itens do mes civil de referencia`() {
+    fun `periodo_mes_atual_mantem_so_itens_do_mes_civil_de_referencia`() {
         val march = referral(id = "march", createdAt = "2026-03-10T12:00:00Z")
         val february = referral(id = "february", createdAt = "2026-02-10T12:00:00Z")
 
@@ -25,7 +25,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `periodo mes anterior mantem so itens do mes civil anterior`() {
+    fun `periodo_mes_anterior_mantem_so_itens_do_mes_civil_anterior`() {
         val march = referral(id = "march", createdAt = "2026-03-10T12:00:00Z")
         val february = referral(id = "february", createdAt = "2026-02-10T12:00:00Z")
 
@@ -40,7 +40,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `periodo todo o periodo mantem todos os itens`() {
+    fun `periodo_todo_o_periodo_mantem_todos_os_itens`() {
         val march = referral(id = "march", createdAt = "2026-03-10T12:00:00Z")
         val january = referral(id = "january", createdAt = "2026-01-10T12:00:00Z")
 
@@ -55,7 +55,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `virada de ano mes anterior de janeiro e dezembro do ano passado`() {
+    fun `virada_de_ano_mes_anterior_de_janeiro_e_dezembro_do_ano_passado`() {
         val referenceInJanuary = Instant.parse("2026-01-15T12:00:00Z")
         val december = referral(id = "december", createdAt = "2025-12-20T12:00:00Z")
         val january = referral(id = "january", createdAt = "2026-01-05T12:00:00Z")
@@ -71,7 +71,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `filtro de status mantem so o status selecionado`() {
+    fun `filtro_de_status_mantem_so_o_status_selecionado`() {
         val valid = referral(id = "valid", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val pending = referral(id = "pending", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.PENDING)
 
@@ -86,7 +86,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `status nulo nao filtra por status`() {
+    fun `status_nulo_nao_filtra_por_status`() {
         val valid = referral(id = "valid", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID)
         val pending = referral(id = "pending", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.PENDING)
 
@@ -101,7 +101,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `filterReferrals com lista vazia retorna lista vazia`() {
+    fun `filterReferrals_com_lista_vazia_retorna_lista_vazia`() {
         val result = filterReferrals(
             referrals = emptyList(),
             filter = ReferralFilter(),
@@ -113,7 +113,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `fronteira ind_004 pertence ao dia 12 03 no fuso de sao paulo`() {
+    fun `fronteira_ind_004_pertence_ao_dia_12_03_no_fuso_de_sao_paulo`() {
         val ind004 = referral(id = "ind_004", createdAt = "2026-03-12T03:20:05Z")
 
         val groups = groupByLocalDay(listOf(ind004), SAO_PAULO)
@@ -122,7 +122,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `fronteira ind_005 pertence ao dia 11 03 no fuso de sao paulo`() {
+    fun `fronteira_ind_005_pertence_ao_dia_11_03_no_fuso_de_sao_paulo`() {
         val ind005 = referral(id = "ind_005", createdAt = "2026-03-12T01:40:12Z")
 
         val groups = groupByLocalDay(listOf(ind005), SAO_PAULO)
@@ -131,7 +131,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `fronteira ind_019 pertence ao dia 28 02 no fuso de sao paulo`() {
+    fun `fronteira_ind_019_pertence_ao_dia_28_02_no_fuso_de_sao_paulo`() {
         val ind019 = referral(id = "ind_019", createdAt = "2026-03-01T01:30:17Z")
 
         val groups = groupByLocalDay(listOf(ind019), SAO_PAULO)
@@ -140,7 +140,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `groupByLocalDay ordena dias do mais recente ao mais antigo e itens do dia idem`() {
+    fun `groupByLocalDay_ordena_dias_do_mais_recente_ao_mais_antigo_e_itens_do_dia_idem`() {
         val oldDayEarly = referral(id = "old_early", createdAt = "2026-03-10T10:00:00Z")
         val oldDayLate = referral(id = "old_late", createdAt = "2026-03-10T20:00:00Z")
         val newDay = referral(id = "new", createdAt = "2026-03-11T08:00:00Z")
@@ -157,12 +157,12 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `groupByLocalDay com lista vazia retorna lista vazia`() {
+    fun `groupByLocalDay_com_lista_vazia_retorna_lista_vazia`() {
         assertEquals(emptyList(), groupByLocalDay(emptyList(), SAO_PAULO))
     }
 
     @Test
-    fun `summarizeReferrals sem filtro soma somente VALID`() {
+    fun `summarizeReferrals_sem_filtro_soma_somente_VALID`() {
         val valid1 = referral(id = "v1", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID, amountCents = 100)
         val valid2 = referral(id = "v2", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.VALID, amountCents = 200)
         val pending = referral(id = "p1", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.PENDING, amountCents = 50)
@@ -174,7 +174,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `summarizeReferrals com filtro soma so o status filtrado e ignora UNKNOWN`() {
+    fun `summarizeReferrals_com_filtro_soma_so_o_status_filtrado_e_ignora_UNKNOWN`() {
         val pending = referral(id = "p1", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.PENDING, amountCents = 50)
         val unknown = referral(id = "u1", createdAt = "2026-03-10T12:00:00Z", status = ReferralStatus.UNKNOWN, amountCents = 9999)
 
@@ -184,7 +184,7 @@ class ReferralFilteringTest {
     }
 
     @Test
-    fun `summarizeReferrals com lista vazia retorna contagem zero e total zero`() {
+    fun `summarizeReferrals_com_lista_vazia_retorna_contagem_zero_e_total_zero`() {
         val summary = summarizeReferrals(emptyList(), statusFilter = null)
 
         assertEquals(ReferralSummary(ReferralStatus.VALID, count = 0, total = Money.ZERO), summary)

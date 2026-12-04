@@ -11,6 +11,7 @@ fun ReferralsRoute(
     viewModel: ReferralsViewModel,
     modifier: Modifier = Modifier,
     onBackClick: (() -> Unit)? = null,
+    onItemClick: (String) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -21,6 +22,7 @@ fun ReferralsRoute(
         onClearFilters = viewModel::clearFilters,
         onToggleValuesHidden = viewModel::toggleValuesHidden,
         onRetry = viewModel::retry,
+        onItemClick = onItemClick,
         onBackClick = onBackClick,
         modifier = modifier,
     )

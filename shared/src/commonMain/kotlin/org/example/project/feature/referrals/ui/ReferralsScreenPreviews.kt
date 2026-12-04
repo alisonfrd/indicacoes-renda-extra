@@ -69,6 +69,7 @@ private fun ReferralsScreenLoadingPreview() {
             onClearFilters = {},
             onToggleValuesHidden = {},
             onRetry = {},
+            onItemClick = {},
         )
     }
 }
@@ -84,6 +85,7 @@ private fun ReferralsScreenErrorPreview() {
             onClearFilters = {},
             onToggleValuesHidden = {},
             onRetry = {},
+            onItemClick = {},
         )
     }
 }
@@ -99,6 +101,7 @@ private fun ReferralsScreenEmptyPreview() {
             onClearFilters = {},
             onToggleValuesHidden = {},
             onRetry = {},
+            onItemClick = {},
         )
     }
 }
@@ -114,6 +117,7 @@ private fun ReferralsScreenContentPreview() {
             onClearFilters = {},
             onToggleValuesHidden = {},
             onRetry = {},
+            onItemClick = {},
         )
     }
 }
@@ -129,6 +133,7 @@ private fun ReferralsScreenNoResultsPreview() {
             onClearFilters = {},
             onToggleValuesHidden = {},
             onRetry = {},
+            onItemClick = {},
         )
     }
 }

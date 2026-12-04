@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -27,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import indicacoes_kmp.shared.generated.resources.Res
 import indicacoes_kmp.shared.generated.resources.action_back
 import indicacoes_kmp.shared.generated.resources.action_clear_filters
@@ -50,6 +52,7 @@ fun ReferralsScreen(
     onClearFilters: () -> Unit,
     onToggleValuesHidden: () -> Unit,
     onRetry: () -> Unit,
+    onItemClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     onBackClick: (() -> Unit)? = null,
 ) {
@@ -60,7 +63,7 @@ fun ReferralsScreen(
                 title = { Text(stringResource(Res.string.app_title)) },
                 navigationIcon = {
                     if (onBackClick != null) {
-                        IconButton(onClick = onBackClick) {
+                        IconButton(onClick = onBackClick, modifier = Modifier.size(48.dp)) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = stringResource(Res.string.action_back),
@@ -86,6 +89,7 @@ fun ReferralsScreen(
                     onSelectStatus = onSelectStatus,
                     onClearFilters = onClearFilters,
                     onToggleValuesHidden = onToggleValuesHidden,
+                    onItemClick = onItemClick,
                 )
             }
         }
@@ -153,6 +157,7 @@ private fun ContentBody(
     onSelectStatus: (ReferralStatus?) -> Unit,
     onClearFilters: () -> Unit,
     onToggleValuesHidden: () -> Unit,
+    onItemClick: (String) -> Unit,
 ) {
     var showPeriodSheet by remember { mutableStateOf(false) }
     var showStatusSheet by remember { mutableStateOf(false) }
@@ -195,6 +200,7 @@ private fun ContentBody(
                             referral = referral,
                             valuesHidden = content.valuesHidden,
                             modifier = Modifier.padding(horizontal = Spacing.md),
+                            onClick = { onItemClick(referral.id) },
                         )
                     }
                 }
