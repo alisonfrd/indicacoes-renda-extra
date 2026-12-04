@@ -170,6 +170,7 @@ private fun ContentBody(
             onStatusClick = { showStatusSheet = true },
             valuesHidden = content.valuesHidden,
             onToggleValuesHidden = onToggleValuesHidden,
+            onClearFilters = onClearFilters,
             modifier = Modifier.padding(vertical = Spacing.sm),
         )
         SummaryCard(

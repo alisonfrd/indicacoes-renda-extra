@@ -42,7 +42,6 @@
     <string name="action_clear_filters">Limpar filtros</string>
     <string name="action_show_values">Mostrar valores</string>
     <string name="action_hide_values">Ocultar valores</string>
-    <string name="action_filter">Filtro</string>
     <string name="action_back">Voltar</string>
     <string name="action_open_detail">Abrir detalhe</string>
 

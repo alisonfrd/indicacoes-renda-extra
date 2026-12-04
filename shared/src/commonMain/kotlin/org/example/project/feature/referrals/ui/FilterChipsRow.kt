@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -20,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import indicacoes_kmp.shared.generated.resources.Res
-import indicacoes_kmp.shared.generated.resources.action_filter
+import indicacoes_kmp.shared.generated.resources.action_clear_filters
 import indicacoes_kmp.shared.generated.resources.action_hide_values
 import indicacoes_kmp.shared.generated.resources.action_show_values
 import indicacoes_kmp.shared.generated.resources.status_chip_placeholder
@@ -38,8 +39,10 @@ fun FilterChipsRow(
     onStatusClick: () -> Unit,
     valuesHidden: Boolean,
     onToggleValuesHidden: () -> Unit,
+    onClearFilters: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val hasActiveFilters = filter != ReferralFilter()
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -72,8 +75,9 @@ fun FilterChipsRow(
         )
         FilterIconButton(
             icon = Icons.Filled.FilterAlt,
-            contentDescription = stringResource(Res.string.action_filter),
-            onClick = {},
+            contentDescription = stringResource(Res.string.action_clear_filters),
+            onClick = onClearFilters,
+            enabled = hasActiveFilters,
         )
         FilterIconButton(
             icon = if (valuesHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
@@ -90,9 +94,11 @@ private fun FilterIconButton(
     icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     Surface(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier.size(FilterControlHeight),
         shape = RoundedCornerShape(Spacing.sm),
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -100,6 +106,11 @@ private fun FilterIconButton(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
+            tint = if (enabled) {
+                LocalContentColor.current
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+            },
             modifier = Modifier.padding(Spacing.sm),
         )
     }
