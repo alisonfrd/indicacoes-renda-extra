@@ -8,6 +8,7 @@ O parceiro precisa saber quais indicações fez, em que situação estão e quan
 ## Tela
 - Barra superior: voltar e título "Indicações"
 - Chips: período (padrão "Mês atual") e status (padrão "Status", sem filtro)
+- Botão de funil: atalho para limpar os filtros (regra 10)
 - Botão de ocultar/mostrar valores
 - Card de resumo: quantidade e valor total
 - Lista agrupada por dia: nome, produto, canal, ícone da forma de pagamento, valor, selo de status, seta
@@ -50,6 +51,9 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
 9. **Dados inesperados:**
    - `status`, `channel` ou `paymentMethod` desconhecido vira `UNKNOWN`. Status desconhecido aparece como "Status desconhecido" e não entra em total.
    - Campo obrigatório ausente, data ou valor inválido: a carga falha com erro. Nunca mostrar total parcial.
+10. **Botão de funil:** limpa os filtros, voltando para "Mês atual" e "Todos" — o mesmo efeito de
+    "Limpar filtros". Fica desabilitado quando período e status já estão no padrão, para não
+    ser um botão sem efeito.
 
 ## Estados da tela
 - Carregando: indicador circular ocupando a área de conteúdo
@@ -68,7 +72,7 @@ passariam despercebidos. `app/` envolve o repositório num decorator que atrasa 
 negócio: quando houver back-end, deixa de envolver o repositório.
 
 ## Fora do escopo
-Back-end, login, cache, intervalo de datas personalizado, botão de funil (comportamento não especificado), tema escuro.
+Back-end, login, cache, tema escuro.
 
 ## Valores de conferência (referência 12/03/2026, fuso de São Paulo)
 
