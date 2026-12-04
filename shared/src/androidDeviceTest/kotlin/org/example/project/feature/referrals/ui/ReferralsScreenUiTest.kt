@@ -2,6 +2,7 @@ package org.example.project.feature.referrals.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -97,6 +98,31 @@ class ReferralsScreenUiTest {
 
         composeRule.onNodeWithText("Limpar filtros").performClick()
         assert(cleared)
+    }
+
+    @Test
+    fun vazioMostraIlustracaoEMensagem() {
+        setScreen(ReferralsUiState.Empty)
+
+        composeRule.onNodeWithContentDescription("Dinossauro triste").assertIsDisplayed()
+        composeRule.onNodeWithText("Você ainda não tem indicações.").assertIsDisplayed()
+    }
+
+    @Test
+    fun semResultadoMostraIlustracaoEMensagem() {
+        val state = ReferralsUiState.Content(
+            filter = ReferralFilter(status = ReferralStatus.INVALID),
+            summary = ReferralSummary(ReferralStatus.INVALID, count = 0, total = Money.ZERO),
+            dayGroups = emptyList(),
+            valuesHidden = false,
+            canClearFilters = true,
+            today = today,
+        )
+
+        setScreen(state)
+
+        composeRule.onNodeWithContentDescription("Dinossauro triste").assertIsDisplayed()
+        composeRule.onNodeWithText("Nenhuma indicação encontrada para esse filtro.").assertIsDisplayed()
     }
 
     @Test

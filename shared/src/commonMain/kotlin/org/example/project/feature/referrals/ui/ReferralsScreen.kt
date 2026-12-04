@@ -45,10 +45,11 @@ import indicacoes_kmp.shared.generated.resources.action_clear_filters
 import indicacoes_kmp.shared.generated.resources.action_retry
 import indicacoes_kmp.shared.generated.resources.app_title
 import indicacoes_kmp.shared.generated.resources.sad_dino
+import indicacoes_kmp.shared.generated.resources.state_empty_highlight
 import indicacoes_kmp.shared.generated.resources.state_empty_title
 import indicacoes_kmp.shared.generated.resources.state_error_title
+import indicacoes_kmp.shared.generated.resources.state_image_description
 import indicacoes_kmp.shared.generated.resources.state_no_results_highlight
-import indicacoes_kmp.shared.generated.resources.state_no_results_image_description
 import indicacoes_kmp.shared.generated.resources.state_no_results_title
 import org.example.project.designsystem.ReferralsColors
 import org.example.project.designsystem.Spacing
@@ -135,13 +136,12 @@ private fun ErrorContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 private fun EmptyContent(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(
-            text = stringResource(Res.string.state_empty_title),
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(Spacing.lg),
-        )
-    }
+    val highlight = stringResource(Res.string.state_empty_highlight)
+    IllustratedStateContent(
+        message = stringResource(Res.string.state_empty_title, highlight)
+            .withHighlight(highlight, ReferralsColors.periodActive),
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -151,8 +151,28 @@ private fun NoResultsContent(
     modifier: Modifier = Modifier,
 ) {
     val highlight = stringResource(Res.string.state_no_results_highlight)
-    val message = stringResource(Res.string.state_no_results_title, highlight)
+    IllustratedStateContent(
+        message = stringResource(Res.string.state_no_results_title, highlight)
+            .withHighlight(highlight, ReferralsColors.periodActive),
+        modifier = modifier,
+        action = if (canClearFilters) {
+            {
+                TextButton(onClick = onClearFilters, modifier = Modifier.padding(top = Spacing.md)) {
+                    Text(stringResource(Res.string.action_clear_filters))
+                }
+            }
+        } else {
+            null
+        },
+    )
+}
 
+@Composable
+private fun IllustratedStateContent(
+    message: AnnotatedString,
+    modifier: Modifier = Modifier,
+    action: (@Composable () -> Unit)? = null,
+) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -160,20 +180,16 @@ private fun NoResultsContent(
         ) {
             Image(
                 painter = painterResource(Res.drawable.sad_dino),
-                contentDescription = stringResource(Res.string.state_no_results_image_description),
+                contentDescription = stringResource(Res.string.state_image_description),
                 modifier = Modifier.size(SadDinoSize),
             )
             Spacer(Modifier.height(Spacing.md))
             Text(
-                text = message.withHighlight(highlight, ReferralsColors.periodActive),
+                text = message,
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
             )
-            if (canClearFilters) {
-                TextButton(onClick = onClearFilters, modifier = Modifier.padding(top = Spacing.md)) {
-                    Text(stringResource(Res.string.action_clear_filters))
-                }
-            }
+            action?.invoke()
         }
     }
 }
