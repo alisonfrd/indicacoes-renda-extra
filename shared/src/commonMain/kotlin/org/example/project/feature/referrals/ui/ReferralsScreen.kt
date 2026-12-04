@@ -25,6 +25,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,6 +71,7 @@ fun ReferralsScreen(
     onRetry: () -> Unit,
     onItemClick: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onRefresh: () -> Unit = {},
     onBackClick: (() -> Unit)? = null,
 ) {
     Scaffold(
@@ -106,6 +108,7 @@ fun ReferralsScreen(
                     onClearFilters = onClearFilters,
                     onToggleValuesHidden = onToggleValuesHidden,
                     onItemClick = onItemClick,
+                    onRefresh = onRefresh,
                 )
             }
         }
@@ -219,6 +222,7 @@ private fun ContentBody(
     onClearFilters: () -> Unit,
     onToggleValuesHidden: () -> Unit,
     onItemClick: (String) -> Unit,
+    onRefresh: () -> Unit,
 ) {
     var showPeriodSheet by remember { mutableStateOf(false) }
     var showStatusSheet by remember { mutableStateOf(false) }
@@ -255,25 +259,31 @@ private fun ContentBody(
                     modifier = Modifier.padding(top = Spacing.md),
                 )
             } else {
-                LazyColumn(
+                PullToRefreshBox(
+                    isRefreshing = content.isRefreshing,
+                    onRefresh = onRefresh,
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-                    contentPadding = PaddingValues(
-                        top = Spacing.md,
-                        bottom = Spacing.md,
-                    ),
                 ) {
-                    content.dayGroups.forEach { group ->
-                        item(key = "header-${group.date}") {
-                            DayHeader(date = group.date, today = content.today)
-                        }
-                        items(group.referrals, key = { it.id }) { referral ->
-                            ReferralListItem(
-                                referral = referral,
-                                valuesHidden = content.valuesHidden,
-                                modifier = Modifier.padding(horizontal = Spacing.md),
-                                onClick = { onItemClick(referral.id) },
-                            )
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                        contentPadding = PaddingValues(
+                            top = Spacing.md,
+                            bottom = Spacing.md,
+                        ),
+                    ) {
+                        content.dayGroups.forEach { group ->
+                            item(key = "header-${group.date}") {
+                                DayHeader(date = group.date, today = content.today)
+                            }
+                            items(group.referrals, key = { it.id }) { referral ->
+                                ReferralListItem(
+                                    referral = referral,
+                                    valuesHidden = content.valuesHidden,
+                                    modifier = Modifier.padding(horizontal = Spacing.md),
+                                    onClick = { onItemClick(referral.id) },
+                                )
+                            }
                         }
                     }
                 }

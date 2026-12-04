@@ -52,11 +52,20 @@ Array JSON com `id`, `name`, `product`, `channel`, `paymentMethod`, `amount`, `s
    - Campo obrigatório ausente, data ou valor inválido: a carga falha com erro. Nunca mostrar total parcial.
 
 ## Estados da tela
-- Carregando
+- Carregando: indicador circular ocupando a área de conteúdo
 - Erro, com "Tentar novamente"
 - Vazio: a fonte não tem nenhuma indicação
 - Sem resultado: há dados, mas o filtro não retorna nada; mostra "Limpar filtros" e mantém os chips
 - Conteúdo
+- Atualizando: puxar a lista para baixo recarrega os dados. Diferente de "Carregando", a lista
+  continua visível e só o indicador do gesto aparece; se a recarga falhar, o conteúdo atual
+  permanece na tela
+
+## Latência simulada
+Como a fonte é um JSON local, a leitura é instantânea e os estados de carregando/atualizando
+passariam despercebidos. `app/` envolve o repositório num decorator que atrasa a carga em 2s
+(`DelayedReferralRepository`). É um mock para demonstrar os estados de tela, não uma regra de
+negócio: quando houver back-end, deixa de envolver o repositório.
 
 ## Fora do escopo
 Back-end, login, cache, intervalo de datas personalizado, botão de funil (comportamento não especificado), tema escuro.

@@ -5,9 +5,12 @@ Branch: `feat/referrals-state` · Orçamento: 40 min
 ## Escopo (`feature/referrals/presentation`)
 - `ReferralsViewModel` (ViewModel multiplataforma do AndroidX) expondo `StateFlow<ReferralsUiState>`
 - Estados: `Loading`, `Error`, `Empty`, `Content`
-- `Content` tem: filtro atual, resumo, grupos por dia (vazios significam "sem resultado") e `valuesHidden`
-- Ações: selecionar período, selecionar status, limpar filtros, alternar valores, tentar novamente
+- `Content` tem: filtro atual, resumo, grupos por dia (vazios significam "sem resultado"), `valuesHidden` e `isRefreshing`
+- Ações: selecionar período, selecionar status, limpar filtros, alternar valores, tentar novamente, atualizar
 - Filtrar não recarrega os dados
+- `refresh()` recarrega sem passar por `Loading`: a lista continua na tela com `isRefreshing = true`.
+  Falha no refresh preserva o conteúdo atual (não vai para `Error`); só uma falha sem conteúdo
+  carregado leva a `Error`. Refresh concorrente é ignorado enquanto um está em andamento
 - "Limpar filtros" volta para Mês atual e Todos. Se o resultado padrão também for vazio, não oferecer a ação
 
 ## Testes (fake repository, `kotlinx-coroutines-test`)
@@ -16,6 +19,8 @@ Branch: `feat/referrals-state` · Orçamento: 40 min
 - Sem resultado e limpar filtros
 - Ocultar valores sobrevive à troca de filtro
 - Filtrar não chama o repositório de novo
+- Refresh recarrega e liga/desliga `isRefreshing`; refresh que falha mantém o conteúdo;
+  refresh durante refresh não chama o repositório de novo
 
 ## Fora do escopo
 Composables, persistir preferências.
