@@ -49,4 +49,4 @@ Kotlin Multiplatform + Compose Multiplatform (Android e iOS). Sem back-end: a fo
 - Testes Android (`shared`): `./gradlew :shared:testAndroidHostTest`
 - Build do framework iOS (simulador arm64): `./gradlew :shared:linkDebugFrameworkIosSimulatorArm64`
 - Testes iOS (simulador arm64): `./gradlew :shared:iosSimulatorArm64Test`
-<!-- Preencher na spec 01 com os comandos reais do projeto gerado. -->
+- Testes de UI em Compose, instrumentados no Android (precisa de emulador/dispositivo conectado): `./gradlew :shared:connectedAndroidTest`
