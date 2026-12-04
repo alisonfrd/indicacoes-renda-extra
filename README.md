@@ -208,11 +208,6 @@ de `domain` recalculam lista e resumo juntos. Só `retry()` e `refresh()` chamam
 | UI (Android) | `androidDeviceTest` | 6 testes instrumentados: lista, erro, sem resultado, vazio, pull-to-refresh |
 | UI (iOS) | `iosTest` | 3 testes com `runComposeUiTest` |
 
-## O que ficou de fora e por quê
-
-- **Back-end, login, cache, tema escuro** — fora do escopo do produto (`docs/specs/00-product.md`).
-- **Padding lateral do calendário personalizado** — o `DateRangePicker` do Material3 crava 360dp de largura mínima interna, que é a largura total da tela em aparelhos de 360dp. Não há folga para margem sem encolher o componente abaixo do mínimo da biblioteca. Pendência conhecida.
-- **Testes de UI no iOS com toque real** — `runComposeUiTest` não tem driver de toque; a cobertura equivalente roda instrumentada no Android, que tem `ui-test-junit4` com toque real.
 
 ## Próximos passos sugeridos
 
@@ -220,12 +215,6 @@ de `domain` recalculam lista e resumo juntos. Só `retry()` e `refresh()` chamam
 - Confirmar a premissa sobre `amount` e ajustar o texto da tela se for "valor da venda".
 - Cache local, quando a fonte deixar de ser 100% local.
 - Tema escuro — o design system já está em cores semânticas, então o custo é baixo.
-
-## Perguntas para o time
-
-- `amount` é a comissão do parceiro ou o valor total da venda?
-- `America/Sao_Paulo` é mesmo o fuso oficial do negócio, ou varia por região do parceiro?
-- Quando um status desconhecido chega do back-end, o parceiro deveria ver "Status desconhecido" ou o item deveria ser escondido?
 
 ## Uso de IA
 
