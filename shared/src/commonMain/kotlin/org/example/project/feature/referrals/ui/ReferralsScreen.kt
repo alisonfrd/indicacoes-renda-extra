@@ -1,0 +1,219 @@
+package org.example.project.feature.referrals.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import indicacoes_kmp.shared.generated.resources.Res
+import indicacoes_kmp.shared.generated.resources.action_back
+import indicacoes_kmp.shared.generated.resources.action_clear_filters
+import indicacoes_kmp.shared.generated.resources.action_retry
+import indicacoes_kmp.shared.generated.resources.app_title
+import indicacoes_kmp.shared.generated.resources.state_empty_title
+import indicacoes_kmp.shared.generated.resources.state_error_title
+import indicacoes_kmp.shared.generated.resources.state_no_results_title
+import org.example.project.designsystem.Spacing
+import org.example.project.feature.referrals.domain.PeriodFilter
+import org.example.project.feature.referrals.domain.ReferralStatus
+import org.example.project.feature.referrals.presentation.ReferralsUiState
+import org.jetbrains.compose.resources.stringResource
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ReferralsScreen(
+    state: ReferralsUiState,
+    onSelectPeriod: (PeriodFilter) -> Unit,
+    onSelectStatus: (ReferralStatus?) -> Unit,
+    onClearFilters: () -> Unit,
+    onToggleValuesHidden: () -> Unit,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+    onBackClick: (() -> Unit)? = null,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(Res.string.app_title)) },
+                navigationIcon = {
+                    if (onBackClick != null) {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.action_back),
+                            )
+                        }
+                    }
+                },
+            )
+        },
+    ) { contentPadding ->
+        Box(
+            modifier = Modifier
+                .padding(contentPadding)
+                .fillMaxSize(),
+        ) {
+            when (state) {
+                ReferralsUiState.Loading -> LoadingContent()
+                ReferralsUiState.Error -> ErrorContent(onRetry = onRetry)
+                ReferralsUiState.Empty -> EmptyContent()
+                is ReferralsUiState.Content -> ContentBody(
+                    content = state,
+                    onSelectPeriod = onSelectPeriod,
+                    onSelectStatus = onSelectStatus,
+                    onClearFilters = onClearFilters,
+                    onToggleValuesHidden = onToggleValuesHidden,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LoadingContent(modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun ErrorContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(Spacing.lg),
+        ) {
+            Text(stringResource(Res.string.state_error_title), style = MaterialTheme.typography.bodyLarge)
+            Button(onClick = onRetry, modifier = Modifier.padding(top = Spacing.md)) {
+                Text(stringResource(Res.string.action_retry))
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyContent(modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            text = stringResource(Res.string.state_empty_title),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(Spacing.lg),
+        )
+    }
+}
+
+@Composable
+private fun NoResultsContent(
+    canClearFilters: Boolean,
+    onClearFilters: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(Spacing.lg),
+        ) {
+            Text(stringResource(Res.string.state_no_results_title), style = MaterialTheme.typography.bodyLarge)
+            if (canClearFilters) {
+                TextButton(onClick = onClearFilters, modifier = Modifier.padding(top = Spacing.md)) {
+                    Text(stringResource(Res.string.action_clear_filters))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ContentBody(
+    content: ReferralsUiState.Content,
+    onSelectPeriod: (PeriodFilter) -> Unit,
+    onSelectStatus: (ReferralStatus?) -> Unit,
+    onClearFilters: () -> Unit,
+    onToggleValuesHidden: () -> Unit,
+) {
+    var showPeriodSheet by remember { mutableStateOf(false) }
+    var showStatusSheet by remember { mutableStateOf(false) }
+
+    Column(Modifier.fillMaxSize()) {
+        FilterChipsRow(
+            filter = content.filter,
+            onPeriodClick = { showPeriodSheet = true },
+            onStatusClick = { showStatusSheet = true },
+            valuesHidden = content.valuesHidden,
+            onToggleValuesHidden = onToggleValuesHidden,
+            modifier = Modifier.padding(vertical = Spacing.sm),
+        )
+        SummaryCard(
+            summary = content.summary,
+            valuesHidden = content.valuesHidden,
+            modifier = Modifier.padding(horizontal = Spacing.md),
+        )
+        if (content.dayGroups.isEmpty()) {
+            NoResultsContent(
+                canClearFilters = content.canClearFilters,
+                onClearFilters = onClearFilters,
+                modifier = Modifier.padding(top = Spacing.md),
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                contentPadding = PaddingValues(
+                    top = Spacing.md,
+                    bottom = Spacing.md,
+                ),
+            ) {
+                content.dayGroups.forEach { group ->
+                    item(key = "header-${group.date}") {
+                        DayHeader(date = group.date, today = content.today)
+                    }
+                    items(group.referrals, key = { it.id }) { referral ->
+                        ReferralListItem(
+                            referral = referral,
+                            valuesHidden = content.valuesHidden,
+                            modifier = Modifier.padding(horizontal = Spacing.md),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showPeriodSheet) {
+        PeriodBottomSheet(
+            selected = content.filter.period,
+            onSelect = onSelectPeriod,
+            onDismiss = { showPeriodSheet = false },
+        )
+    }
+    if (showStatusSheet) {
+        StatusBottomSheet(
+            selected = content.filter.status,
+            onSelect = onSelectStatus,
+            onDismiss = { showStatusSheet = false },
+        )
+    }
+}

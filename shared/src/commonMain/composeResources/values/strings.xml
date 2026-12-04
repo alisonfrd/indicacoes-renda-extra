@@ -1,3 +1,55 @@
 <resources>
     <string name="app_title">Indicações</string>
+
+    <string name="period_current_month">Mês atual</string>
+    <string name="period_previous_month">Mês anterior</string>
+    <string name="period_all">Todo o período</string>
+
+    <string name="status_chip_placeholder">Status</string>
+    <string name="status_all">Todos</string>
+    <string name="status_valid">Válida</string>
+    <string name="status_pending">Pendente</string>
+    <string name="status_in_review">Em análise</string>
+    <string name="status_reversed">Estornada</string>
+    <string name="status_invalid">Inválida</string>
+    <string name="status_unknown">Status desconhecido</string>
+
+    <string name="channel_referral_link">Link de indicação</string>
+    <string name="channel_ready_delivery">Pronta entrega</string>
+    <string name="channel_ton_in_hand">Ton na mão</string>
+    <string name="channel_unknown">Canal desconhecido</string>
+
+    <string name="payment_method_boleto">Boleto</string>
+    <string name="payment_method_card">Cartão</string>
+    <string name="payment_method_unknown">Forma de pagamento desconhecida</string>
+
+    <string name="summary_label_valid_count">Indicações válidas</string>
+    <string name="summary_label_valid_value">Valor total</string>
+    <string name="summary_label_pending_count">Indicações pendentes</string>
+    <string name="summary_label_pending_value">Valor pendente</string>
+    <string name="summary_label_in_review_count">Indicações em análise</string>
+    <string name="summary_label_in_review_value">Valor em análise</string>
+    <string name="summary_label_reversed_count">Indicações estornadas</string>
+    <string name="summary_label_reversed_value">Valor estornado</string>
+    <string name="summary_label_invalid_count">Indicações inválidas</string>
+    <string name="summary_label_invalid_value">Valor das inválidas</string>
+
+    <string name="hidden_value_mask">R$ ••••</string>
+    <string name="item_subtitle_format">%1$s · %2$s</string>
+    <string name="day_header_today">Hoje, %1$s</string>
+
+    <string name="action_retry">Tentar novamente</string>
+    <string name="action_clear_filters">Limpar filtros</string>
+    <string name="action_show_values">Mostrar valores</string>
+    <string name="action_hide_values">Ocultar valores</string>
+    <string name="action_filter">Filtro</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_open_detail">Abrir detalhe</string>
+
+    <string name="bottom_sheet_period_title">Período</string>
+    <string name="bottom_sheet_status_title">Status</string>
+
+    <string name="state_error_title">Não foi possível carregar as indicações.</string>
+    <string name="state_empty_title">Você ainda não tem indicações.</string>
+    <string name="state_no_results_title">Nenhuma indicação encontrada para esse filtro.</string>
 </resources>
