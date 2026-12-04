@@ -207,6 +207,29 @@ de `domain` recalculam lista e resumo juntos. Só `retry()` e `refresh()` chamam
 | UI (Android) | `androidDeviceTest` | 6 testes instrumentados: lista, erro, sem resultado, vazio, pull-to-refresh |
 | UI (iOS) | `iosTest` | 3 testes com `runComposeUiTest` |
 
+## O que foi além do pedido
+
+O enunciado pede a tela de Indicações com filtro por status e período, e avisa que *"uma solução
+simples e bem decidida vale mais que uma completa e polida"*. Levei isso a sério — nada aqui
+entrou por inércia. Mas quatro coisas passaram do escopo mínimo, e acho justo dizer quais são e o
+que cada uma custou:
+
+| O que | Por que entrou | O que custou |
+|---|---|---|
+| **Tela de detalhe + navegação** | "Navegação" está entre os pontos avaliados, e sem uma segunda tela não haveria o que navegar. A seta no item da lista, que veio do layout de referência, precisava levar a algum lugar. | Uma tela e um `NavHost`. O ViewModel é compartilhado entre lista e detalhe via back stack, então não há recarga nem segunda fonte de verdade. |
+| **Período personalizado** | Com dados de só dois meses, os três presets cobrem quase tudo; um intervalo livre é o que torna o filtro de período realmente útil. | O maior custo da lista, e carrega um **débito conhecido** (padding do `DateRangePicker`, abaixo). Se fosse para cortar uma coisa, seria esta. |
+| **Pull-to-refresh** | Os estados de carregando e erro já existiam, mas nada no app permitia recarregar sem matar o processo. É o gesto que o usuário tenta por instinto. | Um `isRefreshing` no estado e uma decisão de produto: falha no refresh preserva a lista em vez de jogar o usuário na tela de erro. |
+| **Latência simulada (600ms)** | Com JSON local a leitura é instantânea e os estados de carregando/atualizando ficariam invisíveis — modelados no código, invisíveis na demonstração. | Um decorator de 22 linhas em `data/`, isolado e removível numa linha. Não toca em domínio nem em ViewModel. |
+
+Fora da lista, mas vale dizer: o **nome e o ícone (Ton REX)** são identidade visual, não
+funcionalidade — não disputam espaço com o que foi avaliado.
+
+## O que ficou de fora e por quê
+
+- **Back-end, login, cache, tema escuro** — fora do escopo do produto (`docs/specs/00-product.md`).
+- **Padding lateral no seletor de intervalo personalizado** — débito conhecido, não disfarçado. O `DateRangePicker` do Material3 crava 360dp de largura mínima interna, que é exatamente a largura da tela em aparelhos de 360dp (o que usei para testar). Não há folga para margem sem empurrar o componente abaixo do mínimo da biblioteca. Tentei padding externo, escala e um diálogo próprio; nenhum resolveu sem efeito colateral pior. A saída real é um seletor próprio, que não cabia no tempo.
+- **Testes de UI no iOS com toque real** — `runComposeUiTest` não tem driver de toque. A cobertura equivalente roda instrumentada no Android, com `ui-test-junit4` e toque de verdade.
+- **Ícone monocromático do Android 13 e variantes dark/tinted do iOS** — fora do escopo da spec de identidade (`docs/specs/08-branding.md`).
 
 ## Próximos passos sugeridos
 
